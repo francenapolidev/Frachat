@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FRA Chat</title>
+  <meta name="description" content="FRA Chat - Applicazione web amatoriale per scambiare messaggi in tempo reale tra amici tramite codice stanza a 8 cifre. Progetto personale a scopo dimostrativo." />
+  <meta name="robots" content="index, follow" />
   <style>
     * {
       box-sizing: border-box;
@@ -70,7 +72,23 @@
     .welcome-card p {
       font-size: 0.9rem;
       color: #8696a0;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .google-safety-note {
+      font-size: 0.78rem;
+      color: #aebac1;
+      background: #111b21;
+      border: 1px solid #2a3942;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .google-safety-note strong {
+      color: #e9edef;
     }
 
     .welcome-card input,
@@ -543,6 +561,9 @@
       <div class="welcome-logo">💬</div>
       <h1>Benvenuto in FRA Chat</h1>
       <p>Scrivi il tuo nome e riceverai un username unico.</p>
+      <div class="google-safety-note">
+        <strong>Chat amatoriale tra amici:</strong> progetto personale a scopo dimostrativo. Non inserire password, email o dati personali/sensibili.
+      </div>
       <input type="text" id="nameInput" placeholder="Es. FRANCESCO" maxlength="25" autocomplete="off" />
       <div class="preview-box">
         <div class="preview-label">Il tuo username unico:</div>
