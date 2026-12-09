@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRA Chat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #0b141a;
+      color: #e9edef;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* SCHERMATA LOGIN */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: #0b141a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .welcome-screen.hidden {
+      display: none;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 420px;
+      background: #202c33;
+      border: 1px solid #2a3942;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .welcome-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #00a884;
+      color: #111b21;
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .welcome-card h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      font-size: 0.9rem;
+      color: #8696a0;
+      margin-bottom: 18px;
+    }
+
+    .welcome-card input,
+    .modal-card input {
+      width: 100%;
+      background: #2a3942;
+      border: 1px solid #374751;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #e9edef;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .welcome-card input:focus,
+    .modal-card input:focus {
+      border-color: #00a884;
+    }
+
+    .preview-box {
+      background: #111b21;
+      border: 1px dashed #00a884;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .preview-label {
+      font-size: 0.75rem;
+      color: #8696a0;
+      margin-bottom: 4px;
+    }
+
+    .preview-username {
+      font-family: monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #00a884;
+    }
+
+    .welcome-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #2a3942;
+      color: #e9edef;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background: #00a884;
+      color: #111b21;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* APP PRINCIPALE */
+    .app {
+      width: 100%;
+      max-width: 960px;
+      height: 100vh;
+      background: #111b21;
+      display: flex;
+      overflow: hidden;
+      border-left: 1px solid #222e35;
+      border-right: 1px solid #222e35;
+    }
+
+    .sidebar {
+      width: 340px;
+      background: #111b21;
+      border-right: 1px solid #222e35;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      background: #202c33;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .my-details {
+      min-width: 0;
+    }
+
+    .my-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .my-username {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #00a884;
+      cursor: pointer;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .add-btn {
+      background: #00a884;
+      color: #111b21;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .logout-btn {
+      background: #2a3942;
+      color: #e9edef;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .search-box {
+      padding: 10px 12px;
+      background: #111b21;
+      border-bottom: 1px solid #222e35;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #202c33;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      color: #e9edef;
+      outline: none;
+    }
+
+    .rooms-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .room-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #1c272e;
+      transition: background 0.15s;
+    }
+
+    .room-item:hover,
+    .room-item.active {
+      background: #2a3942;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #00a884;
+      color: #111b21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .room-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .room-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .room-code {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #00a884;
+      background: #17242b;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .room-last {
+      font-size: 0.84rem;
+      color: #8696a0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0b141a;
+    }
+
+    .chat-header {
+      background: #202c33;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222e35;
+      gap: 8px;
+    }
+
+    .chat-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #00a884;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .code-badge {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #00a884;
+      cursor: pointer;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-image: radial-gradient(#1f2c34 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      color: #8696a0;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    .msg {
+      max-width: 75%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .msg.me {
+      align-self: flex-end;
+      background: #005c4b;
+      color: #e9edef;
+      border-top-right-radius: 2px;
+    }
+
+    .msg.them {
+      align-self: flex-start;
+      background: #202c33;
+      color: #e9edef;
+      border-top-left-radius: 2px;
+    }
+
+    .msg-sender {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #53bdeb;
+      margin-bottom: 3px;
+    }
+
+    .msg-meta {
+      font-size: 0.68rem;
+      color: #aebac1;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .chat-input-bar {
+      background: #202c33;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      background: #2a3942;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 22px;
+      color: #e9edef;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .send-btn {
+      background: #00a884;
+      color: #111b21;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* MODALE CREA / RAGGIUNGI CHAT */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #202c33;
+      border: 1px solid #2a3942;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .modal-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: #8696a0;
+      margin-bottom: 18px;
+    }
+
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .choice-create {
+      background: #00a884;
+      color: #111b21;
+    }
+
+    .choice-join {
+      background: #2a3942;
+      color: #e9edef;
+      border: 1px solid #00a884;
+    }
+
+    .code-display {
+      font-family: monospace;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #00a884;
+      background: #111b21;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px dashed #00a884;
+    }
+
+    .hidden-box {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        width: 100%;
+      }
+      .chat-area {
+        width: 100%;
+        display: none;
+      }
+      .app.mobile-chat .sidebar {
+        display: none;
+      }
+      .app.mobile-chat .chat-area {
+        display: flex;
+      }
+      .back-btn {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCHERMATA INIZIALE NOME + USERNAME UNICO -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="welcome-logo">💬</div>
+      <h1>Benvenuto in FRA Chat</h1>
+      <p>Scrivi il tuo nome e riceverai un username unico.</p>
+      <input type="text" id="nameInput" placeholder="Es. FRANCESCO" maxlength="25" autocomplete="off" />
+      <div class="preview-box">
+        <div class="preview-label">Il tuo username unico:</div>
+        <div class="preview-username" id="previewUsername">---</div>
+      </div>
+      <div class="welcome-actions">
+        <button type="button" class="btn-secondary" id="regenBtn">↻ Cambia</button>
+        <button type="button" class="btn-primary" id="enterBtn">Entra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CREA O RAGGIUNGI CHAT -->
+  <div class="modal-backdrop" id="roomModal">
+    <div class="modal-card">
+      <!-- Step 1: scelta -->
+      <div id="stepChoice">
+        <h2>Nuova Chat</h2>
+        <p>Vuoi creare una nuova stanza o entrare con un codice a 8 cifre?</p>
+        <div class="choice-stack">
+          <button type="button" class="choice-btn choice-create" id="openCreateBtn">➕ Crea una chat</button>
+          <button type="button" class="choice-btn choice-join" id="openJoinBtn">🔑 Raggiungi una chat</button>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%" id="closeModalBtn1">Annulla</button>
+      </div>
+
+      <!-- Step 2A: crea chat -->
+      <div id="stepCreate" class="hidden-box">
+        <h2>Crea una chat</h2>
+        <p>Dai un nome alla chat (oppure lascia vuoto):</p>
+        <input type="text" id="roomTitleInput" placeholder="Es. Amici Calcio" maxlength="30" />
+        <div class="preview-label">Codice a 8 cifre generato:</div>
+        <div class="code-display" id="generatedCodeBox">00000000</div>
+        <div class="welcome-actions">
+          <button type="button" class="btn-secondary" id="backToChoice1">← Indietro</button>
+          <button type="button" class="btn-primary" id="confirmCreateBtn">Crea e apri</button>
+        </div>
+      </div>
+
+      <!-- Step 2B: raggiungi chat -->
+      <div id="stepJoin" class="hidden-box">
+        <h2>Raggiungi una chat</h2>
+        <p>Inserisci il codice a 8 cifre del tuo amico:</p>
+        <input type="text" id="joinCodeInput" placeholder="Es. 23847488" maxlength="8" inputmode="numeric" />
+        <div class="welcome-actions">
+          <button type="button" class="btn-secondary" id="backToChoice2">← Indietro</button>
+          <button type="button" class="btn-primary" id="confirmJoinBtn">Entra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPALE -->
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="my-profile">
+          <div class="avatar" id="myAvatar">F</div>
+          <div class="my-details">
+            <div class="my-name" id="myDisplayName">Utente</div>
+            <div class="my-username" id="myDisplayUsername" title="Clicca per copiare">---</div>
+          </div>
+        </div>
+        <div class="header-btns">
+          <button type="button" class="add-btn" id="openModalBtn">+ Chat</button>
+          <button type="button" class="logout-btn" id="switchUserBtn">Esci</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cerca chat o codice..." />
+      </div>
+      <div class="rooms-list" id="roomsList"></div>
+    </aside>
+
+    <main class="chat-area">
+      <div class="chat-header">
+        <div class="chat-user">
+          <button type="button" class="back-btn" id="backBtn">←</button>
+          <div class="avatar" id="chatAvatar">#</div>
+          <div>
+            <div class="room-name" id="chatName">Nessuna chat selezionata</div>
+            <div class="code-badge" id="chatCodeBadge" title="Clicca per copiare il codice">Codice: ---</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="messages" id="messagesBox">
+        <div class="empty-state">
+          Premi <strong>+ Chat</strong> per creare una stanza con codice a 8 cifre oppure inserisci il codice di un tuo amico per iniziare a parlare!
+        </div>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="msgInput" placeholder="Scrivi un messaggio..." autocomplete="off" />
+        <button type="submit" class="send-btn">➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      push,
+      onValue,
+      off
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAyN4FIbfXhFZQVhJZgol3bD4t40XzAh0E",
+      authDomain: "frachat-93f81.firebaseapp.com",
+      databaseURL: "https://frachat-93f81-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "frachat-93f81",
+      storageBucket: "frachat-93f81.firebasestorage.app",
+      messagingSenderId: "482366392509",
+      appId: "1:482366392509:web:2a265b84a523c5c2c08fd4",
+      measurementId: "G-G0NKST86L6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let usedUsernames = JSON.parse(localStorage.getItem("fra_used_usernames")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("fra_current_user")) || null;
+    let myRooms = JSON.parse(localStorage.getItem("fra_my_rooms")) || [];
+    let activeCode = myRooms[0]?.code || null;
+    let currentMessagesRef = null;
+
+    function generateUniqueUsername(rawName) {
+      const clean = rawName.trim().toLowerCase().replace(/[^a-zàèéìòù]/g, "");
+      if (!clean) return "---";
+
+      const first = clean[0];
+      const second = clean.length > 1 ? clean[1] : "x";
+      const prefix = `${first}.${second}`;
+      const chars = "0123456789abcdefghijklmnopqrstuvwxyz#$*!_-@&";
+      let candidate = "";
+
+      do {
+        let suffix = "";
+        for (let i = 0; i < 5; i++) {
+          suffix += chars[Math.floor(Math.random() * chars.length)];
+        }
+        candidate = prefix + suffix;
+      } while (usedUsernames.includes(candidate));
+
+      return candidate;
+    }
+
+    function random8DigitCode() {
+      return String(Math.floor(10000000 + Math.random() * 90000000));
+    }
+
+    function nowTime() {
+      return new Date().toTimeString().slice(0, 5);
+    }
+
+    function saveRooms() {
+      localStorage.setItem("fra_my_rooms", JSON.stringify(myRooms));
+    }
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const nameInput = document.getElementById("nameInput");
+    const previewUsername = document.getElementById("previewUsername");
+    const regenBtn = document.getElementById("regenBtn");
+    const enterBtn = document.getElementById("enterBtn");
+
+    const appEl = document.getElementById("app");
+    const roomsListEl = document.getElementById("roomsList");
+    const messagesBoxEl = document.getElementById("messagesBox");
+    const chatNameEl = document.getElementById("chatName");
+    const chatAvatarEl = document.getElementById("chatAvatar");
+    const chatCodeBadgeEl = document.getElementById("chatCodeBadge");
+    const msgInputEl = document.getElementById("msgInput");
+    const searchInputEl = document.getElementById("searchInput");
+
+    const roomModal = document.getElementById("roomModal");
+    const stepChoice = document.getElementById("stepChoice");
+    const stepCreate = document.getElementById("stepCreate");
+    const stepJoin = document.getElementById("stepJoin");
+    const roomTitleInput = document.getElementById("roomTitleInput");
+    const generatedCodeBox = document.getElementById("generatedCodeBox");
+    const joinCodeInput = document.getElementById("joinCodeInput");
+
+    let draftUsername = "---";
+    let draftRoomCode = "";
+
+    function updateDraftUsername() {
+      draftUsername = generateUniqueUsername(nameInput.value);
+      previewUsername.textContent = draftUsername;
+    }
+
+    nameInput.addEventListener("input", updateDraftUsername);
+    regenBtn.addEventListener("click", updateDraftUsername);
+
+    function applyUserProfile(user) {
+      document.getElementById("myDisplayName").textContent = user.name;
+      document.getElementById("myDisplayUsername").textContent = user.username;
+      document.getElementById("myAvatar").textContent = user.name[0].toUpperCase();
+      welcomeScreen.classList.add("hidden");
+    }
+
+    enterBtn.addEventListener("click", () => {
+      const rawName = nameInput.value.trim();
+      if (!rawName || draftUsername === "---") {
+        nameInput.focus();
+        return;
+      }
+      usedUsernames.push(draftUsername);
+      localStorage.setItem("fra_used_usernames", JSON.stringify(usedUsernames));
+
+      currentUser = { name: rawName, username: draftUsername };
+      localStorage.setItem("fra_current_user", JSON.stringify(currentUser));
+      applyUserProfile(currentUser);
+    });
+
+    document.getElementById("myDisplayUsername").addEventListener("click", () => {
+      if (!currentUser) return;
+      navigator.clipboard?.writeText(currentUser.username);
+      alert("Username copiato: " + currentUser.username);
+    });
+
+    document.getElementById("switchUserBtn").addEventListener("click", () => {
+      localStorage.removeItem("fra_current_user");
+      currentUser = null;
+      nameInput.value = "";
+      draftUsername = "---";
+      previewUsername.textContent = "---";
+      welcomeScreen.classList.remove("hidden");
+    });
+
+    function resetModal() {
+      stepChoice.classList.remove("hidden-box");
+      stepCreate.classList.add("hidden-box");
+      stepJoin.classList.add("hidden-box");
+      roomTitleInput.value = "";
+      joinCodeInput.value = "";
+    }
+
+    document.getElementById("openModalBtn").addEventListener("click", () => {
+      resetModal();
+      roomModal.classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn1").addEventListener("click", () => {
+      roomModal.classList.remove("open");
+    });
+
+    document.getElementById("openCreateBtn").addEventListener("click", () => {
+      stepChoice.classList.add("hidden-box");
+      stepCreate.classList.remove("hidden-box");
+      draftRoomCode = random8DigitCode();
+      generatedCodeBox.textContent = draftRoomCode;
+      roomTitleInput.focus();
+    });
+
+    document.getElementById("openJoinBtn").addEventListener("click", () => {
+      stepChoice.classList.add("hidden-box");
+      stepJoin.classList.remove("hidden-box");
+      joinCodeInput.focus();
+    });
+
+    document.getElementById("backToChoice1").addEventListener("click", resetModal);
+    document.getElementById("backToChoice2").addEventListener("click", resetModal);
+
+    document.getElementById("confirmCreateBtn").addEventListener("click", async () => {
+      const code = draftRoomCode || random8DigitCode();
+      const title = roomTitleInput.value.trim() || `Chat ${code}`;
+
+      addRoomToLocal({ code, title, lastMessage: `Codice: ${code}` });
+      activeCode = code;
+      saveRooms();
+      renderRooms(searchInputEl.value);
+      roomModal.classList.remove("open");
+      appEl.classList.add("mobile-chat");
+      subscribeToRoom(code);
+
+      try {
+        await set(ref(db, `rooms/${code}`), {
+          code,
+          title,
+          createdBy: currentUser?.username || "anon",
+          createdAt: Date.now()
+        });
+
+        await push(ref(db, `rooms/${code}/messages`), {
+          senderName: "Sistema",
+          senderUsername: "bot",
+          text: `${currentUser?.name || "Un utente"} (${currentUser?.username || ""}) ha creato la chat #${code}`,
+          time: nowTime(),
+          system: true
+        });
+      } catch (err) {
+        console.error(err);
+        alert("Chat creata in locale, ma Firebase ha bloccato la scrittura: controlla che il Realtime Database sia in modalità di test.");
+      }
+    });
+
+    document.getElementById("confirmJoinBtn").addEventListener("click", async () => {
+      const code = joinCodeInput.value.trim().replace(/\D/g, "");
+      if (code.length !== 8) {
+        alert("Inserisci un codice valido di 8 numeri.");
+        return;
+      }
+
+      try {
+        const snap = await get(ref(db, `rooms/${code}`));
+        if (!snap.exists()) {
+          alert("Nessuna chat trovata con questo codice.");
+          return;
+        }
+
+        const roomData = snap.val();
+        const title = roomData.title || `Chat ${code}`;
+
+        await push(ref(db, `rooms/${code}/messages`), {
+          senderName: "Sistema",
+          senderUsername: "bot",
+          text: `${currentUser?.name || "Un amico"} (${currentUser?.username || ""}) è entrato nella chat!`,
+          time: nowTime(),
+          system: true
+        });
+
+        addRoomToLocal({ code, title, lastMessage: "Entrato nella chat" });
+        activeCode = code;
+        saveRooms();
+        renderRooms(searchInputEl.value);
+        subscribeToRoom(activeCode);
+        roomModal.classList.remove("open");
+        appEl.classList.add("mobile-chat");
+      } catch (err) {
+        console.error(err);
+        alert("Errore di connessione al database.");
+      }
+    });
+
+    function addRoomToLocal(roomObj) {
+      const existing = myRooms.find(r => r.code === roomObj.code);
+      if (existing) {
+        existing.title = roomObj.title;
+        if (roomObj.lastMessage) existing.lastMessage = roomObj.lastMessage;
+      } else {
+        myRooms.unshift(roomObj);
+      }
+    }
+
+    function renderRooms(filter = "") {
+      roomsListEl.innerHTML = "";
+      const q = filter.toLowerCase();
+      myRooms
+        .filter(r => r.title.toLowerCase().includes(q) || r.code.includes(q))
+        .forEach(room => {
+          const div = document.createElement("div");
+          div.className = "room-item" + (room.code === activeCode ? " active" : "");
+          div.innerHTML = `
+            <div class="avatar">${room.title[0].toUpperCase()}</div>
+            <div class="room-info">
+              <div class="room-top">
+                <span class="room-name">${room.title}</span>
+                <span class="room-code">${room.code}</span>
+              </div>
+              <div class="room-last">${room.lastMessage || "Tocca per aprire"}</div>
+            </div>
+          `;
+          div.onclick = () => {
+            activeCode = room.code;
+            appEl.classList.add("mobile-chat");
+            renderRooms(searchInputEl.value);
+            subscribeToRoom(activeCode);
+          };
+          roomsListEl.appendChild(div);
+        });
+    }
+
+    function subscribeToRoom(code) {
+      if (currentMessagesRef) {
+        off(currentMessagesRef);
+      }
+      if (!code) return;
+
+      const roomMeta = myRooms.find(r => r.code === code);
+      chatNameEl.textContent = roomMeta ? roomMeta.title : `Chat ${code}`;
+      chatAvatarEl.textContent = (roomMeta ? roomMeta.title[0] : "#").toUpperCase();
+      chatCodeBadgeEl.textContent = `Codice: ${code} (copia)`;
+
+      get(ref(db, `rooms/${code}/title`)).then(snap => {
+        if (snap.exists()) {
+          chatNameEl.textContent = snap.val();
+          chatAvatarEl.textContent = snap.val()[0].toUpperCase();
+          addRoomToLocal({ code, title: snap.val() });
+          saveRooms();
+          renderRooms(searchInputEl.value);
+        }
+      }).catch(() => {});
+
+      currentMessagesRef = ref(db, `rooms/${code}/messages`);
+      onValue(currentMessagesRef, snapshot => {
+        messagesBoxEl.innerHTML = "";
+        const data = snapshot.val();
+        if (!data) {
+          messagesBoxEl.innerHTML = `<div class="empty-state">Nessun messaggio ancora. Scrivi il primo messaggio!</div>`;
+          return;
+        }
+
+        const list = Object.values(data);
+        list.forEach(m => {
+          if (m.system) {
+            const sysDiv = document.createElement("div");
+            sysDiv.style.alignSelf = "center";
+            sysDiv.style.fontSize = "0.78rem";
+            sysDiv.style.color = "#8696a0";
+            sysDiv.style.background = "#182229";
+            sysDiv.style.padding = "4px 10px";
+            sysDiv.style.borderRadius = "12px";
+            sysDiv.textContent = m.text;
+            messagesBoxEl.appendChild(sysDiv);
+            return;
+          }
+
+          const isMe = currentUser && m.senderUsername === currentUser.username;
+          const div = document.createElement("div");
+          div.className = "msg " + (isMe ? "me" : "them");
+          div.innerHTML = `
+            ${!isMe ? `<div class="msg-sender">${m.senderName} (${m.senderUsername})</div>` : ""}
+            <div>${m.text}</div>
+            <div class="msg-meta">${m.time} ${isMe ? "✓✓" : ""}</div>
+          `;
+          messagesBoxEl.appendChild(div);
+        });
+
+        const last = list[list.length - 1];
+        if (last) {
+          addRoomToLocal({
+            code,
+            title: chatNameEl.textContent,
+            lastMessage: last.system ? last.text : `${last.senderName}: ${last.text}`
+          });
+          saveRooms();
+          renderRooms(searchInputEl.value);
+        }
+
+        messagesBoxEl.scrollTop = messagesBoxEl.scrollHeight;
+      });
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!activeCode) {
+        alert("Crea o raggiungi prima una chat!");
+        return;
+      }
+      const text = msgInputEl.value.trim();
+      if (!text) return;
+
+      msgInputEl.value = "";
+      try {
+        await push(ref(db, `rooms/${activeCode}/messages`), {
+          senderName: currentUser?.name || "Utente",
+          senderUsername: currentUser?.username || "u.ser00",
+          text,
+          time: nowTime()
+        });
+      } catch (err) {
+        console.error(err);
+        alert("Messaggio non inviato: controlla la connessione o le regole del Realtime Database.");
+      }
+    });
+
+    chatCodeBadgeEl.addEventListener("click", () => {
+      if (!activeCode) return;
+      navigator.clipboard?.writeText(activeCode);
+      alert("Codice chat copiato: " + activeCode);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      appEl.classList.remove("mobile-chat");
+    });
+
+    searchInputEl.addEventListener("input", e => {
+      renderRooms(e.target.value);
+    });
+
+    if (currentUser) {
+      applyUserProfile(currentUser);
+    }
+    renderRooms();
+    if (activeCode) {
+      subscribeToRoom(activeCode);
+    }
+  </script>
+</body>
+</html>
