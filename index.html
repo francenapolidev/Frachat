@@ -86,7 +86,8 @@
 
     body.light-theme .btn-secondary,
     body.light-theme .logout-btn,
-    body.light-theme .settings-btn {
+    body.light-theme .settings-btn,
+    body.light-theme .leave-room-btn {
       background: #e4e6eb;
       color: #111b21;
     }
@@ -457,6 +458,7 @@
       justify-content: space-between;
       border-bottom: 1px solid #222e35;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .chat-user {
@@ -464,6 +466,46 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .leave-room-btn {
+      background: #2a3942;
+      color: #e9edef;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .request-close-btn {
+      background: #f59e0b;
+      color: #111b21;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-close-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .back-btn {
@@ -536,6 +578,59 @@
       color: #aebac1;
       text-align: right;
       margin-top: 4px;
+    }
+
+    .close-request-card {
+      align-self: center;
+      background: #202c33;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    body.light-theme .close-request-card {
+      background: #ffffff;
+      color: #111b21;
+    }
+
+    .close-request-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f59e0b;
+      margin-bottom: 6px;
+    }
+
+    .close-request-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-accept-close {
+      flex: 1;
+      background: #00a884;
+      color: #111b21;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-reject-close {
+      flex: 1;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
 
     .chat-input-bar {
@@ -855,6 +950,11 @@
             <div class="code-badge" id="chatCodeBadge" title="Clicca per copiare il codice">Codice: ---</div>
           </div>
         </div>
+        <div class="chat-header-actions" id="chatHeaderActions" style="display:none;">
+          <button type="button" class="request-close-btn" id="requestCloseBtn" style="display:none;">Chiedi chiusura</button>
+          <button type="button" class="admin-close-btn" id="adminCloseBtn" style="display:none;">Chiudi aiuto</button>
+          <button type="button" class="leave-room-btn" id="leaveRoomBtn">Esci chat</button>
+        </div>
       </div>
 
       <div class="messages" id="messagesBox">
@@ -878,6 +978,8 @@
       set,
       get,
       push,
+      update,
+      remove,
       onValue,
       off
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
@@ -935,7 +1037,15 @@
         emptyState: "Premi <strong>+ Chat</strong> per creare una stanza con codice a 8 cifre oppure inserisci il codice di un tuo amico per iniziare a parlare!",
         msgPlaceholder: "Scrivi un messaggio...",
         noMessages: "Nessun messaggio ancora. Scrivi il primo messaggio!",
-        supportBadge: "Assistenza"
+        supportBadge: "Assistenza",
+        leaveRoom: "Esci chat",
+        requestClose: "Chiedi chiusura",
+        adminClose: "Chiudi aiuto",
+        closeRequestTitle: "Richiesta chiusura chat assistenza",
+        acceptBtn: "ACCETTA",
+        refuseBtn: "RIFIUTA",
+        closeAcceptedMsg: "Richiesta accettata: chat di assistenza chiusa.",
+        closeRefusedMsg: "Richiesta rifiutata: la chat resta aperta."
       },
       "Inglese (English)": {
         welcomeTitle: "Welcome to FRA Chat",
@@ -975,7 +1085,15 @@
         emptyState: "Press <strong>+ Chat</strong> to create an 8-digit room or enter a friend's code to start chatting!",
         msgPlaceholder: "Type a message...",
         noMessages: "No messages yet. Write the first message!",
-        supportBadge: "Support"
+        supportBadge: "Support",
+        leaveRoom: "Leave chat",
+        requestClose: "Request close",
+        adminClose: "Close support",
+        closeRequestTitle: "Support chat close request",
+        acceptBtn: "ACCEPT",
+        refuseBtn: "REFUSE",
+        closeAcceptedMsg: "Request accepted: support chat closed.",
+        closeRefusedMsg: "Request refused: chat stays open."
       },
       "Francese (Français)": {
         welcomeTitle: "Bienvenue sur FRA Chat",
@@ -1015,7 +1133,15 @@
         emptyState: "Appuie sur <strong>+ Chat</strong> pour créer un salon à 8 chiffres ou entre le code d'un ami !",
         msgPlaceholder: "Écris un message...",
         noMessages: "Aucun message pour l'instant. Écris le premier !",
-        supportBadge: "Assistance"
+        supportBadge: "Assistance",
+        leaveRoom: "Quitter chat",
+        requestClose: "Demander fermeture",
+        adminClose: "Fermer aide",
+        closeRequestTitle: "Demande de fermeture du chat d'aide",
+        acceptBtn: "ACCEPTER",
+        refuseBtn: "REFUSER",
+        closeAcceptedMsg: "Demande acceptée : chat fermé.",
+        closeRefusedMsg: "Demande refusée : le chat reste ouvert."
       },
       "Spagnolo (Español)": {
         welcomeTitle: "Bienvenido a FRA Chat",
@@ -1055,7 +1181,15 @@
         emptyState: "¡Pulsa <strong>+ Chat</strong> para crear una sala de 8 dígitos o introduce el código de un amigo!",
         msgPlaceholder: "Escribe un mensaje...",
         noMessages: "Aún no hay mensajes. ¡Escribe el primero!",
-        supportBadge: "Ayuda"
+        supportBadge: "Ayuda",
+        leaveRoom: "Salir chat",
+        requestClose: "Pedir cierre",
+        adminClose: "Cerrar ayuda",
+        closeRequestTitle: "Solicitud de cierre de chat de ayuda",
+        acceptBtn: "ACEPTAR",
+        refuseBtn: "RECHAZAR",
+        closeAcceptedMsg: "Solicitud aceptada: chat cerrado.",
+        closeRefusedMsg: "Solicitud rechazada: chat abierto."
       },
       "Tedesco (Deutsch)": {
         welcomeTitle: "Willkommen bei FRA Chat",
@@ -1095,7 +1229,15 @@
         emptyState: "Drücke <strong>+ Chat</strong>, um einen 8-stelligen Raum zu erstellen oder einen Code einzugeben!",
         msgPlaceholder: "Nachricht schreiben...",
         noMessages: "Noch keine Nachrichten. Schreib die erste!",
-        supportBadge: "Hilfe"
+        supportBadge: "Hilfe",
+        leaveRoom: "Chat verlassen",
+        requestClose: "Schließen anfordern",
+        adminClose: "Hilfe schließen",
+        closeRequestTitle: "Anfrage zum Schließen des Hilfe-Chats",
+        acceptBtn: "ANNEHMEN",
+        refuseBtn: "ABLEHNEN",
+        closeAcceptedMsg: "Anfrage angenommen: Chat geschlossen.",
+        closeRefusedMsg: "Anfrage abgelehnt: Chat bleibt offen."
       },
       "Portoghese (Português)": {
         welcomeTitle: "Bem-vindo ao FRA Chat",
@@ -1135,7 +1277,15 @@
         emptyState: "Prime <strong>+ Chat</strong> para criar uma sala de 8 dígitos ou insere o código de um amigo!",
         msgPlaceholder: "Escreve uma mensagem...",
         noMessages: "Ainda sem mensagens. Escreve a primeira!",
-        supportBadge: "Ajuda"
+        supportBadge: "Ajuda",
+        leaveRoom: "Sair chat",
+        requestClose: "Pedir fecho",
+        adminClose: "Fechar ajuda",
+        closeRequestTitle: "Pedido de fecho do chat de ajuda",
+        acceptBtn: "ACEITAR",
+        refuseBtn: "RECUSAR",
+        closeAcceptedMsg: "Pedido aceite: chat fechado.",
+        closeRefusedMsg: "Pedido recusado: chat aberto."
       },
       "Olandese (Nederlands)": {
         welcomeTitle: "Welkom bij FRA Chat",
@@ -1175,7 +1325,15 @@
         emptyState: "Druk op <strong>+ Chat</strong> om een kamer te maken of voer een code in!",
         msgPlaceholder: "Typ een bericht...",
         noMessages: "Nog geen berichten. Stuur het eerste bericht!",
-        supportBadge: "Hulp"
+        supportBadge: "Hulp",
+        leaveRoom: "Verlaat chat",
+        requestClose: "Sluiten aanvragen",
+        adminClose: "Sluit hulp",
+        closeRequestTitle: "Verzoek om hulpchat te sluiten",
+        acceptBtn: "ACCEPTEREN",
+        refuseBtn: "WEIGEREN",
+        closeAcceptedMsg: "Verzoek geaccepteerd: chat gesloten.",
+        closeRefusedMsg: "Verzoek geweigerd: chat blijft open."
       },
       "Polacco (Polski)": {
         welcomeTitle: "Witamy w FRA Chat",
@@ -1215,7 +1373,15 @@
         emptyState: "Naciśnij <strong>+ Czat</strong>, aby utworzyć pokój lub wpisać kod znajomego!",
         msgPlaceholder: "Napisz wiadomość...",
         noMessages: "Brak wiadomości. Napisz pierwszą!",
-        supportBadge: "Pomoc"
+        supportBadge: "Pomoc",
+        leaveRoom: "Opuść czat",
+        requestClose: "Poproś o zamknięcie",
+        adminClose: "Zamknij pomoc",
+        closeRequestTitle: "Prośba o zamknięcie czatu pomocy",
+        acceptBtn: "AKCEPTUJ",
+        refuseBtn: "ODRZUĆ",
+        closeAcceptedMsg: "Prośba zaakceptowana: czat zamknięty.",
+        closeRefusedMsg: "Prośba odrzucona: czat otwarty."
       },
       "Rumeno (Română)": {
         welcomeTitle: "Bun venit în FRA Chat",
@@ -1255,7 +1421,15 @@
         emptyState: "Apasă <strong>+ Chat</strong> pentru a crea o cameră sau introdu codul unui prieten!",
         msgPlaceholder: "Scrie un mesaj...",
         noMessages: "Niciun mesaj încă. Scrie primul mesaj!",
-        supportBadge: "Ajutor"
+        supportBadge: "Ajutor",
+        leaveRoom: "Ieși chat",
+        requestClose: "Cere închiderea",
+        adminClose: "Închide ajutor",
+        closeRequestTitle: "Cerere închidere chat ajutor",
+        acceptBtn: "ACCEPTĂ",
+        refuseBtn: "REFUZĂ",
+        closeAcceptedMsg: "Cerere acceptată: chat închis.",
+        closeRefusedMsg: "Cerere refuzată: chat deschis."
       },
       "Russo (Русский)": {
         welcomeTitle: "Добро пожаловать в FRA Chat",
@@ -1295,7 +1469,15 @@
         emptyState: "Нажмите <strong>+ Чат</strong>, чтобы создать комнату или ввести код друга!",
         msgPlaceholder: "Напишите сообщение...",
         noMessages: "Сообщений пока нет. Напишите первым!",
-        supportBadge: "Помощь"
+        supportBadge: "Помощь",
+        leaveRoom: "Выйти из чата",
+        requestClose: "Запросить закрытие",
+        adminClose: "Закрыть помощь",
+        closeRequestTitle: "Запрос на закрытие чата помощи",
+        acceptBtn: "ПРИНЯТЬ",
+        refuseBtn: "ОТКЛОНИТЬ",
+        closeAcceptedMsg: "Запрос принят: чат закрыт.",
+        closeRefusedMsg: "Запрос отклонён: чат открыт."
       },
       "Ucraino (Українська)": {
         welcomeTitle: "Ласкаво просимо до FRA Chat",
@@ -1335,7 +1517,15 @@
         emptyState: "Натисніть <strong>+ Чат</strong>, щоб створити кімнату або ввести код друга!",
         msgPlaceholder: "Напишіть повідомлення...",
         noMessages: "Повідомлень ще немає. Напишіть першим!",
-        supportBadge: "Допомога"
+        supportBadge: "Допомога",
+        leaveRoom: "Вийти з чату",
+        requestClose: "Запитати закриття",
+        adminClose: "Закрити допомогу",
+        closeRequestTitle: "Запит на закриття чату допомоги",
+        acceptBtn: "ПРИЙНЯТИ",
+        refuseBtn: "ВІДХИЛИТИ",
+        closeAcceptedMsg: "Запит прийнято: чат закрито.",
+        closeRefusedMsg: "Запит відхилено: чат відкрито."
       },
       "Greco (Ελληνικά)": {
         welcomeTitle: "Καλώς ήρθατε στο FRA Chat",
@@ -1375,7 +1565,15 @@
         emptyState: "Πάτησε <strong>+ Chat</strong> για να δημιουργήσεις δωμάτιο ή βάλε κωδικό φίλου!",
         msgPlaceholder: "Γράψε ένα μήνυμα...",
         noMessages: "Δεν υπάρχουν μηνύματα ακόμα.",
-        supportBadge: "Βοήθεια"
+        supportBadge: "Βοήθεια",
+        leaveRoom: "Έξοδος chat",
+        requestClose: "Αίτημα κλεισίματος",
+        adminClose: "Κλείσιμο βοήθειας",
+        closeRequestTitle: "Αίτημα κλεισίματος chat βοήθειας",
+        acceptBtn: "ΑΠΟΔΟΧΗ",
+        refuseBtn: "ΑΠΟΡΡΙΨΗ",
+        closeAcceptedMsg: "Το αίτημα έγινε δεκτό: το chat έκλεισε.",
+        closeRefusedMsg: "Το αίτημα απορρίφθηκε: το chat μένει ανοιχτό."
       },
       "Turco (Türkçe)": {
         welcomeTitle: "FRA Chat'e Hoş Geldiniz",
@@ -1415,7 +1613,15 @@
         emptyState: "Oda oluşturmak veya arkadaşının kodunu girmek için <strong>+ Sohbet</strong>'e bas!",
         msgPlaceholder: "Bir mesaj yaz...",
         noMessages: "Henüz mesaj yok. İlk mesajı yaz!",
-        supportBadge: "Yardım"
+        supportBadge: "Yardım",
+        leaveRoom: "Sohbetten çık",
+        requestClose: "Kapatma iste",
+        adminClose: "Yardımı kapat",
+        closeRequestTitle: "Yardım sohbeti kapatma isteği",
+        acceptBtn: "KABUL ET",
+        refuseBtn: "REDDET",
+        closeAcceptedMsg: "İstek kabul edildi: sohbet kapatıldı.",
+        closeRefusedMsg: "İstek reddedildi: sohbet açık."
       },
       "Arabo (العربية)": {
         welcomeTitle: "مرحباً بك في FRA Chat",
@@ -1455,7 +1661,15 @@
         emptyState: "اضغط على <strong>+ دردشة</strong> لإنشاء غرفة أو أدخل رمز صديقك!",
         msgPlaceholder: "اكتب رسالة...",
         noMessages: "لا توجد رسائل بعد. اكتب أول رسالة!",
-        supportBadge: "مساعدة"
+        supportBadge: "مساعدة",
+        leaveRoom: "مغادرة",
+        requestClose: "طلب إغلاق",
+        adminClose: "إغلاق المساعدة",
+        closeRequestTitle: "طلب إغلاق دردشة المساعدة",
+        acceptBtn: "قبول",
+        refuseBtn: "رفض",
+        closeAcceptedMsg: "تم قبول الطلب: تم إغلاق الدردشة.",
+        closeRefusedMsg: "تم رفض الطلب: الدردشة مفتوحة."
       },
       "Cinese semplificato (简体中文)": {
         welcomeTitle: "欢迎使用 FRA Chat",
@@ -1495,7 +1709,15 @@
         emptyState: "点击 <strong>+ 聊天</strong> 创建8位代码房间或输入好友代码开始聊天！",
         msgPlaceholder: "输入消息...",
         noMessages: "暂无消息，发送第一条消息吧！",
-        supportBadge: "帮助"
+        supportBadge: "帮助",
+        leaveRoom: "离开聊天",
+        requestClose: "申请关闭",
+        adminClose: "关闭帮助",
+        closeRequestTitle: "关闭帮助聊天申请",
+        acceptBtn: "接受",
+        refuseBtn: "拒绝",
+        closeAcceptedMsg: "已接受申请：聊天已关闭。",
+        closeRefusedMsg: "已拒绝申请：聊天保持开启。"
       },
       "Cinese tradizionale (繁體中文)": {
         welcomeTitle: "歡迎使用 FRA Chat",
@@ -1535,7 +1757,15 @@
         emptyState: "點擊 <strong>+ 聊天</strong> 建立8位代碼房間或輸入好友代碼開始聊天！",
         msgPlaceholder: "輸入訊息...",
         noMessages: "尚無訊息，傳送第一則訊息吧！",
-        supportBadge: "協助"
+        supportBadge: "協助",
+        leaveRoom: "離開聊天",
+        requestClose: "申請關閉",
+        adminClose: "關閉協助",
+        closeRequestTitle: "關閉協助聊天申請",
+        acceptBtn: "接受",
+        refuseBtn: "拒絕",
+        closeAcceptedMsg: "已接受申請：聊天已關閉。",
+        closeRefusedMsg: "已拒絕申請：聊天保持開啟。"
       },
       "Giapponese (日本語)": {
         welcomeTitle: "FRA Chat へようこそ",
@@ -1575,7 +1805,15 @@
         emptyState: "<strong>+ チャット</strong> を押してルームを作成するか、友達のコードを入力してください！",
         msgPlaceholder: "メッセージを入力...",
         noMessages: "まだメッセージはありません。",
-        supportBadge: "サポート"
+        supportBadge: "サポート",
+        leaveRoom: "退出",
+        requestClose: "終了を依頼",
+        adminClose: "サポート終了",
+        closeRequestTitle: "サポートチャット終了リクエスト",
+        acceptBtn: "承認",
+        refuseBtn: "拒否",
+        closeAcceptedMsg: "承認されました：チャットを閉じました。",
+        closeRefusedMsg: "拒否されました：チャットは開いたままです。"
       },
       "Coreano (한국어)": {
         welcomeTitle: "FRA Chat에 오신 것을 환영합니다",
@@ -1615,7 +1853,15 @@
         emptyState: "<strong>+ 채팅</strong>을 눌러 방을 만들거나 친구의 코드를 입력하세요!",
         msgPlaceholder: "메시지 입력...",
         noMessages: "아직 메시지가 없습니다.",
-        supportBadge: "지원"
+        supportBadge: "지원",
+        leaveRoom: "채팅 나가기",
+        requestClose: "종료 요청",
+        adminClose: "지원 닫기",
+        closeRequestTitle: "지원 채팅 종료 요청",
+        acceptBtn: "수락",
+        refuseBtn: "거절",
+        closeAcceptedMsg: "요청 수락됨: 채팅이 닫혔습니다.",
+        closeRefusedMsg: "요청 거절됨: 채팅이 열려 있습니다."
       },
       "Hindi (हिन्दी)": {
         welcomeTitle: "FRA Chat में स्वागत है",
@@ -1655,7 +1901,15 @@
         emptyState: "रूम बनाने या कोड डालने के लिए <strong>+ चैट</strong> दबाएं!",
         msgPlaceholder: "संदेश लिखें...",
         noMessages: "अभी तक कोई संदेश नहीं।",
-        supportBadge: "सहायता"
+        supportBadge: "सहायता",
+        leaveRoom: "चैट छोड़ें",
+        requestClose: "बंद करने का अनुरोध",
+        adminClose: "सहायता बंद करें",
+        closeRequestTitle: "सहायता चैट बंद करने का अनुरोध",
+        acceptBtn: "स्वीकार करें",
+        refuseBtn: "अस्वीकार करें",
+        closeAcceptedMsg: "अनुरोध स्वीकार: चैट बंद।",
+        closeRefusedMsg: "अनुरोध अस्वीकृत: चैट खुली है।"
       },
       "Bengalese (বাংলা)": {
         welcomeTitle: "FRA Chat-এ স্বাগতম",
@@ -1695,7 +1949,15 @@
         emptyState: "রুম তৈরি করতে বা কোড দিতে <strong>+ চ্যাট</strong> চাপুন!",
         msgPlaceholder: "বার্তা লিখুন...",
         noMessages: "এখনো কোনো বার্তা নেই।",
-        supportBadge: "সহায়তা"
+        supportBadge: "সহায়তা",
+        leaveRoom: "চ্যাট ছাড়ুন",
+        requestClose: "বন্ধের অনুরোধ",
+        adminClose: "সহায়তা বন্ধ",
+        closeRequestTitle: "সহায়তা চ্যাট বন্ধের অনুরোধ",
+        acceptBtn: "গ্রহণ করুন",
+        refuseBtn: "প্রত্যাখ্যান",
+        closeAcceptedMsg: "অনুরোধ গৃহীত: চ্যাট বন্ধ।",
+        closeRefusedMsg: "অনুরোধ প্রত্যাখ্যাত: চ্যাট খোলা।"
       },
       "Vietnamita (Tiếng Việt)": {
         welcomeTitle: "Chào mừng đến với FRA Chat",
@@ -1735,7 +1997,15 @@
         emptyState: "Nhấn <strong>+ Chat</strong> để tạo phòng hoặc nhập mã của bạn bè!",
         msgPlaceholder: "Nhập tin nhắn...",
         noMessages: "Chưa có tin nhắn nào.",
-        supportBadge: "Hỗ trợ"
+        supportBadge: "Hỗ trợ",
+        leaveRoom: "Rời chat",
+        requestClose: "Yêu cầu đóng",
+        adminClose: "Đóng hỗ trợ",
+        closeRequestTitle: "Yêu cầu đóng chat hỗ trợ",
+        acceptBtn: "CHẤP NHẬN",
+        refuseBtn: "TỪ CHỐI",
+        closeAcceptedMsg: "Đã chấp nhận: chat đã đóng.",
+        closeRefusedMsg: "Đã từ chối: chat vẫn mở."
       },
       "Thailandese (ไทย)": {
         welcomeTitle: "ยินดีต้อนรับสู่ FRA Chat",
@@ -1775,7 +2045,15 @@
         emptyState: "กด <strong>+ แชท</strong> เพื่อสร้างห้องหรือใส่รหัสของเพื่อน!",
         msgPlaceholder: "พิมพ์ข้อความ...",
         noMessages: "ยังไม่มีข้อความ",
-        supportBadge: "ช่วยเหลือ"
+        supportBadge: "ช่วยเหลือ",
+        leaveRoom: "ออกจากแชท",
+        requestClose: "ขอปิดแชท",
+        adminClose: "ปิดความช่วยเหลือ",
+        closeRequestTitle: "คำขอปิดแชทช่วยเหลือ",
+        acceptBtn: "ยอมรับ",
+        refuseBtn: "ปฏิเสธ",
+        closeAcceptedMsg: "ยอมรับคำขอแล้ว: ปิดแชทแล้ว",
+        closeRefusedMsg: "ปฏิเสธคำขอ: แชทยังเปิดอยู่"
       },
       "Indonesiano (Bahasa Indonesia)": {
         welcomeTitle: "Selamat datang di FRA Chat",
@@ -1815,7 +2093,15 @@
         emptyState: "Tekan <strong>+ Chat</strong> untuk membuat ruang atau masukkan kode temanmu!",
         msgPlaceholder: "Tulis pesan...",
         noMessages: "Belum ada pesan.",
-        supportBadge: "Bantuan"
+        supportBadge: "Bantuan",
+        leaveRoom: "Keluar chat",
+        requestClose: "Minta tutup",
+        adminClose: "Tutup bantuan",
+        closeRequestTitle: "Permintaan tutup obrolan bantuan",
+        acceptBtn: "TERIMA",
+        refuseBtn: "TOLAK",
+        closeAcceptedMsg: "Permintaan diterima: obrolan ditutup.",
+        closeRefusedMsg: "Permintaan ditolak: obrolan tetap buka."
       },
       "Svedese (Svenska)": {
         welcomeTitle: "Välkommen till FRA Chat",
@@ -1855,7 +2141,15 @@
         emptyState: "Tryck på <strong>+ Chatt</strong> för att skapa ett rum eller ange en kod!",
         msgPlaceholder: "Skriv ett meddelande...",
         noMessages: "Inga meddelanden ännu.",
-        supportBadge: "Hjälp"
+        supportBadge: "Hjälp",
+        leaveRoom: "Lämna chatt",
+        requestClose: "Begär stängning",
+        adminClose: "Stäng hjälp",
+        closeRequestTitle: "Begäran om att stänga hjälpchatt",
+        acceptBtn: "GODKÄNN",
+        refuseBtn: "NEKA",
+        closeAcceptedMsg: "Begäran godkänd: chatten stängd.",
+        closeRefusedMsg: "Begäran nekad: chatten förblir öppen."
       },
       "Norvegese (Norsk)": {
         welcomeTitle: "Velkommen til FRA Chat",
@@ -1895,7 +2189,15 @@
         emptyState: "Trykk på <strong>+ Chat</strong> for å opprette et rom eller skrive inn en kode!",
         msgPlaceholder: "Skriv en melding...",
         noMessages: "Ingen meldinger ennå.",
-        supportBadge: "Hjelp"
+        supportBadge: "Hjelp",
+        leaveRoom: "Forlat chat",
+        requestClose: "Be om lukking",
+        adminClose: "Lukk hjelp",
+        closeRequestTitle: "Forespørsel om å lukke hjelpechat",
+        acceptBtn: "GODTA",
+        refuseBtn: "AVSLÅ",
+        closeAcceptedMsg: "Forespørsel godtatt: chat lukket.",
+        closeRefusedMsg: "Forespørsel avslått: chat forblir åpen."
       },
       "Danese (Dansk)": {
         welcomeTitle: "Velkommen til FRA Chat",
@@ -1935,7 +2237,15 @@
         emptyState: "Tryk på <strong>+ Chat</strong> for at oprette et rum eller indtaste en kode!",
         msgPlaceholder: "Skriv en besked...",
         noMessages: "Ingen beskeder endnu.",
-        supportBadge: "Hjælp"
+        supportBadge: "Hjælp",
+        leaveRoom: "Forlad chat",
+        requestClose: "Anmod om lukning",
+        adminClose: "Luk hjælp",
+        closeRequestTitle: "Anmodning om at lukke hjælpechat",
+        acceptBtn: "ACCEPTER",
+        refuseBtn: "AFVIS",
+        closeAcceptedMsg: "Anmodning accepteret: chat lukket.",
+        closeRefusedMsg: "Anmodning afvist: chat forbliver åben."
       },
       "Finlandese (Suomi)": {
         welcomeTitle: "Tervetuloa FRA Chatiin",
@@ -1975,7 +2285,15 @@
         emptyState: "Paina <strong>+ Chat</strong> luodaksesi huoneen tai syöttääksesi kaverin koodin!",
         msgPlaceholder: "Kirjoita viesti...",
         noMessages: "Ei vielä viestejä.",
-        supportBadge: "Apu"
+        supportBadge: "Apu",
+        leaveRoom: "Poistu chatista",
+        requestClose: "Pyydä sulkemista",
+        adminClose: "Sulje apu",
+        closeRequestTitle: "Pyynnön sulkea apuchat",
+        acceptBtn: "HYVÄKSY",
+        refuseBtn: "HYLKÄÄ",
+        closeAcceptedMsg: "Pyyntö hyväksytty: chat suljettu.",
+        closeRefusedMsg: "Pyyntö hylätty: chat pysyy auki."
       },
       "Ceco (Čeština)": {
         welcomeTitle: "Vítejte ve FRA Chat",
@@ -2015,7 +2333,15 @@
         emptyState: "Stiskněte <strong>+ Chat</strong> pro vytvoření místnosti nebo zadejte kód přítele!",
         msgPlaceholder: "Napište zprávu...",
         noMessages: "Zatím žádné zprávy.",
-        supportBadge: "Pomoc"
+        supportBadge: "Pomoc",
+        leaveRoom: "Opustit chat",
+        requestClose: "Požádat o zavření",
+        adminClose: "Zavřít pomoc",
+        closeRequestTitle: "Žádost o zavření chatu pomoci",
+        acceptBtn: "PŘIJMOUT",
+        refuseBtn: "ODMÍTNOUT",
+        closeAcceptedMsg: "Žádost přijata: chat uzavřen.",
+        closeRefusedMsg: "Žádost odmítnuta: chat zůstává otevřený."
       },
       "Ungherese (Magyar)": {
         welcomeTitle: "Üdvözlünk a FRA Chatben",
@@ -2055,7 +2381,15 @@
         emptyState: "Nyomd meg a <strong>+ Chat</strong> gombot szoba létrehozásához vagy kód megadásához!",
         msgPlaceholder: "Írj üzenetet...",
         noMessages: "Még nincsenek üzenetek.",
-        supportBadge: "Segítség"
+        supportBadge: "Segítség",
+        leaveRoom: "Kilépés chatből",
+        requestClose: "Bezárás kérése",
+        adminClose: "Segítség bezárása",
+        closeRequestTitle: "Segítség chat bezárási kérelme",
+        acceptBtn: "ELFOGAD",
+        refuseBtn: "ELUTASÍT",
+        closeAcceptedMsg: "Kérelem elfogadva: chat lezárva.",
+        closeRefusedMsg: "Kérelem elutasítva: chat nyitva marad."
       },
       "Albanese (Shqip)": {
         welcomeTitle: "Mirë se vini në FRA Chat",
@@ -2095,7 +2429,15 @@
         emptyState: "Shtyp <strong>+ Chat</strong> për të krijuar një dhomë ose vendos kodin e një miku!",
         msgPlaceholder: "Shkruaj një mesazh...",
         noMessages: "Ende asnjë mesazh.",
-        supportBadge: "Ndihmë"
+        supportBadge: "Ndihmë",
+        leaveRoom: "Dil nga chat",
+        requestClose: "Kërko mbyllje",
+        adminClose: "Mbyll ndihmën",
+        closeRequestTitle: "Kërkesë për mbylljen e chat-it të ndihmës",
+        acceptBtn: "PRANO",
+        refuseBtn: "REFUZO",
+        closeAcceptedMsg: "Kërkesa u pranua: chat-i u mbyll.",
+        closeRefusedMsg: "Kërkesa u refuzua: chat-i mbetet hapur."
       }
     };
 
@@ -2166,6 +2508,10 @@
     const chatNameEl = document.getElementById("chatName");
     const chatAvatarEl = document.getElementById("chatAvatar");
     const chatCodeBadgeEl = document.getElementById("chatCodeBadge");
+    const chatHeaderActionsEl = document.getElementById("chatHeaderActions");
+    const requestCloseBtn = document.getElementById("requestCloseBtn");
+    const adminCloseBtn = document.getElementById("adminCloseBtn");
+    const leaveRoomBtn = document.getElementById("leaveRoomBtn");
     const msgInputEl = document.getElementById("msgInput");
     const searchInputEl = document.getElementById("searchInput");
 
@@ -2183,6 +2529,33 @@
     const themeDarkBtn = document.getElementById("themeDarkBtn");
     const themeLightBtn = document.getElementById("themeLightBtn");
     const languageSelect = document.getElementById("languageSelect");
+
+    function updateChatActionButtons() {
+      if (!activeCode) {
+        chatHeaderActionsEl.style.display = "none";
+        requestCloseBtn.style.display = "none";
+        adminCloseBtn.style.display = "none";
+        return;
+      }
+      chatHeaderActionsEl.style.display = "flex";
+      leaveRoomBtn.textContent = t("leaveRoom");
+      requestCloseBtn.textContent = t("requestClose");
+      adminCloseBtn.textContent = t("adminClose");
+
+      const roomObj = myRooms.find(r => r.code === activeCode);
+      const isSupport = Boolean(roomObj && (roomObj.isSupport || roomObj.title.startsWith("aiuto.")));
+
+      if (isSupport && isAdminUser(currentUser)) {
+        adminCloseBtn.style.display = "inline-block";
+        requestCloseBtn.style.display = "none";
+      } else if (isSupport && !isAdminUser(currentUser)) {
+        requestCloseBtn.style.display = "inline-block";
+        adminCloseBtn.style.display = "none";
+      } else {
+        requestCloseBtn.style.display = "none";
+        adminCloseBtn.style.display = "none";
+      }
+    }
 
     function applyTranslations() {
       document.getElementById("tWelcomeTitle").textContent = t("welcomeTitle");
@@ -2233,6 +2606,7 @@
         if (emptyEl) emptyEl.innerHTML = t("emptyState");
       }
 
+      updateChatActionButtons();
       renderRooms(searchInputEl.value);
     }
 
@@ -2293,17 +2667,29 @@
       supportListenerRef = ref(db, "supportRooms");
       onValue(supportListenerRef, snapshot => {
         const data = snapshot.val();
-        if (!data) return;
+        const activeSupportCodes = new Set();
 
-        Object.values(data).forEach(sRoom => {
-          if (!sRoom || !sRoom.code) return;
-          addRoomToLocal({
-            code: sRoom.code,
-            title: sRoom.title || `aiuto.${sRoom.userUsername || "utente"}`,
-            lastMessage: sRoom.lastMessage || t("supportBadge"),
-            isSupport: true
+        if (data) {
+          Object.values(data).forEach(sRoom => {
+            if (!sRoom || !sRoom.code) return;
+            activeSupportCodes.add(sRoom.code);
+            addRoomToLocal({
+              code: sRoom.code,
+              title: sRoom.title || `aiuto.${sRoom.userUsername || "utente"}`,
+              lastMessage: sRoom.lastMessage || t("supportBadge"),
+              isSupport: true
+            });
           });
+        }
+
+        myRooms = myRooms.filter(r => {
+          const isSup = Boolean(r.isSupport || r.title.startsWith("aiuto."));
+          return !isSup || activeSupportCodes.has(r.code);
         });
+
+        if (activeCode && !myRooms.some(r => r.code === activeCode)) {
+          clearActiveRoom(myRooms[0]?.code || null);
+        }
 
         saveRooms();
         renderRooms(searchInputEl.value);
@@ -2315,6 +2701,7 @@
       document.getElementById("myDisplayUsername").textContent = user.username;
       document.getElementById("myAvatar").textContent = user.name[0].toUpperCase();
       welcomeScreen.classList.add("hidden");
+      updateChatActionButtons();
       startAdminSupportListener();
     }
 
@@ -2350,6 +2737,7 @@
       nameInput.value = "";
       draftUsername = "---";
       previewUsername.textContent = "---";
+      updateChatActionButtons();
       welcomeScreen.classList.remove("hidden");
     });
 
@@ -2509,6 +2897,71 @@
       }
     });
 
+    function clearActiveRoom(nextCode = null) {
+      if (currentMessagesRef) {
+        off(currentMessagesRef);
+        currentMessagesRef = null;
+      }
+      activeCode = nextCode;
+      if (activeCode) {
+        subscribeToRoom(activeCode);
+        return;
+      }
+      chatNameEl.textContent = t("noChatSelected");
+      chatAvatarEl.textContent = "#";
+      chatCodeBadgeEl.textContent = t("codeBadgeEmpty");
+      messagesBoxEl.innerHTML = `<div class="empty-state" id="tEmptyState">${t("emptyState")}</div>`;
+      updateChatActionButtons();
+      renderRooms(searchInputEl.value);
+    }
+
+    leaveRoomBtn.addEventListener("click", () => {
+      if (!activeCode) return;
+      const leavingCode = activeCode;
+      myRooms = myRooms.filter(r => r.code !== leavingCode);
+      saveRooms();
+      appEl.classList.remove("mobile-chat");
+      clearActiveRoom(myRooms[0]?.code || null);
+    });
+
+    requestCloseBtn.addEventListener("click", async () => {
+      if (!activeCode) return;
+      try {
+        await push(ref(db, `rooms/${activeCode}/messages`), {
+          senderName: currentUser?.name || "Utente",
+          senderUsername: currentUser?.username || "utente",
+          text: `${currentUser?.name || "Utente"} (${currentUser?.username || ""}) ha richiesto la chiusura della chat di assistenza.`,
+          time: nowTime(),
+          closeRequest: true,
+          status: "pending"
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    async function closeSupportRoomEverywhere(code) {
+      try {
+        await remove(ref(db, `rooms/${code}`));
+        await remove(ref(db, `supportRooms/${code}`));
+      } catch (err) {
+        console.error(err);
+      }
+      myRooms = myRooms.filter(r => r.code !== code);
+      saveRooms();
+      appEl.classList.remove("mobile-chat");
+      if (activeCode === code) {
+        clearActiveRoom(myRooms[0]?.code || null);
+      } else {
+        renderRooms(searchInputEl.value);
+      }
+    }
+
+    adminCloseBtn.addEventListener("click", async () => {
+      if (!activeCode || !isAdminUser(currentUser)) return;
+      await closeSupportRoomEverywhere(activeCode);
+    });
+
     function addRoomToLocal(roomObj) {
       const existing = myRooms.find(r => r.code === roomObj.code);
       if (existing) {
@@ -2554,13 +3007,17 @@
       if (currentMessagesRef) {
         off(currentMessagesRef);
       }
-      if (!code) return;
+      if (!code) {
+        updateChatActionButtons();
+        return;
+      }
 
       const roomMeta = myRooms.find(r => r.code === code);
       const isSupportRoom = Boolean(roomMeta && (roomMeta.isSupport || roomMeta.title.startsWith("aiuto.")));
       chatNameEl.textContent = roomMeta ? roomMeta.title : `Chat ${code}`;
       chatAvatarEl.textContent = isSupportRoom ? "🆘" : (roomMeta ? roomMeta.title[0] : "#").toUpperCase();
       chatCodeBadgeEl.textContent = isSupportRoom ? t("supportBadge") : `Codice: ${code} (copia)`;
+      updateChatActionButtons();
 
       get(ref(db, `rooms/${code}/title`)).then(snap => {
         if (snap.exists()) {
@@ -2571,6 +3028,7 @@
           chatCodeBadgeEl.textContent = remoteSupport ? t("supportBadge") : `Codice: ${code} (copia)`;
           addRoomToLocal({ code, title: remoteTitle, isSupport: remoteSupport });
           saveRooms();
+          updateChatActionButtons();
           renderRooms(searchInputEl.value);
         }
       }).catch(() => {});
@@ -2584,8 +3042,69 @@
           return;
         }
 
-        const list = Object.values(data);
-        list.forEach(m => {
+        const entries = Object.entries(data);
+        entries.forEach(([msgKey, m]) => {
+          if (m.closeRequest) {
+            const card = document.createElement("div");
+            card.className = "close-request-card";
+
+            let statusText = m.text;
+            if (m.status === "accepted") {
+              statusText = `${m.text} — ${t("closeAcceptedMsg")}`;
+            } else if (m.status === "refused") {
+              statusText = `${m.text} — ${t("closeRefusedMsg")}`;
+            }
+
+            card.innerHTML = `
+              <div class="close-request-title">${t("closeRequestTitle")}</div>
+              <div style="font-size:0.86rem;">${statusText}</div>
+              <div class="msg-meta">${m.time || ""}</div>
+            `;
+
+            if (isAdminUser(currentUser) && (!m.status || m.status === "pending")) {
+              const actionsRow = document.createElement("div");
+              actionsRow.className = "close-request-actions";
+
+              const acceptBtn = document.createElement("button");
+              acceptBtn.type = "button";
+              acceptBtn.className = "btn-accept-close";
+              acceptBtn.textContent = t("acceptBtn");
+              acceptBtn.onclick = async () => {
+                await update(ref(db, `rooms/${code}/messages/${msgKey}`), { status: "accepted" });
+                await push(ref(db, `rooms/${code}/messages`), {
+                  senderName: "Sistema",
+                  senderUsername: "admin",
+                  text: t("closeAcceptedMsg"),
+                  time: nowTime(),
+                  system: true
+                });
+                await closeSupportRoomEverywhere(code);
+              };
+
+              const refuseBtn = document.createElement("button");
+              refuseBtn.type = "button";
+              refuseBtn.className = "btn-reject-close";
+              refuseBtn.textContent = t("refuseBtn");
+              refuseBtn.onclick = async () => {
+                await update(ref(db, `rooms/${code}/messages/${msgKey}`), { status: "refused" });
+                await push(ref(db, `rooms/${code}/messages`), {
+                  senderName: "Sistema",
+                  senderUsername: "admin",
+                  text: t("closeRefusedMsg"),
+                  time: nowTime(),
+                  system: true
+                });
+              };
+
+              actionsRow.appendChild(acceptBtn);
+              actionsRow.appendChild(refuseBtn);
+              card.appendChild(actionsRow);
+            }
+
+            messagesBoxEl.appendChild(card);
+            return;
+          }
+
           if (m.system) {
             const sysDiv = document.createElement("div");
             sysDiv.style.alignSelf = "center";
@@ -2610,7 +3129,7 @@
           messagesBoxEl.appendChild(div);
         });
 
-        const last = list[list.length - 1];
+        const last = entries[entries.length - 1]?.[1];
         if (last) {
           const lastSummary = last.system ? last.text : `${last.senderName}: ${last.text}`;
           addRoomToLocal({
@@ -2674,6 +3193,7 @@
       applyUserProfile(currentUser);
     }
     renderRooms();
+    updateChatActionButtons();
     if (activeCode) {
       subscribeToRoom(activeCode);
     }
