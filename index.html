@@ -23,6 +23,102 @@
       align-items: center;
     }
 
+    /* TEMA CHIARO */
+    body.light-theme {
+      background: #e5ddd5;
+      color: #111b21;
+    }
+
+    body.light-theme .welcome-screen {
+      background: #efeae2;
+    }
+
+    body.light-theme .welcome-card,
+    body.light-theme .modal-card,
+    body.light-theme .sidebar-header,
+    body.light-theme .chat-header,
+    body.light-theme .chat-input-bar {
+      background: #f0f2f5;
+      color: #111b21;
+      border-color: #d1d7db;
+    }
+
+    body.light-theme .app,
+    body.light-theme .sidebar,
+    body.light-theme .search-box {
+      background: #ffffff;
+      color: #111b21;
+      border-color: #d1d7db;
+    }
+
+    body.light-theme .chat-area,
+    body.light-theme .messages {
+      background: #efeae2;
+      background-image: radial-gradient(#d5cec4 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    body.light-theme .google-safety-note,
+    body.light-theme .preview-box,
+    body.light-theme .code-display {
+      background: #ffffff;
+      color: #111b21;
+      border-color: #008069;
+    }
+
+    body.light-theme .welcome-card p,
+    body.light-theme .modal-card p,
+    body.light-theme .preview-label,
+    body.light-theme .room-last,
+    body.light-theme .empty-state {
+      color: #54656f;
+    }
+
+    body.light-theme .welcome-card input,
+    body.light-theme .modal-card input,
+    body.light-theme .modal-card select,
+    body.light-theme .search-box input,
+    body.light-theme .chat-input-bar input {
+      background: #ffffff;
+      color: #111b21;
+      border: 1px solid #d1d7db;
+    }
+
+    body.light-theme .btn-secondary,
+    body.light-theme .logout-btn,
+    body.light-theme .settings-btn {
+      background: #e4e6eb;
+      color: #111b21;
+    }
+
+    body.light-theme .room-item {
+      border-bottom-color: #f0f2f5;
+    }
+
+    body.light-theme .room-item:hover,
+    body.light-theme .room-item.active {
+      background: #f0f2f5;
+    }
+
+    body.light-theme .room-code {
+      background: #e7f8f4;
+      color: #006b54;
+    }
+
+    body.light-theme .msg.me {
+      background: #d9fdd3;
+      color: #111b21;
+    }
+
+    body.light-theme .msg.them {
+      background: #ffffff;
+      color: #111b21;
+    }
+
+    body.light-theme .msg-meta {
+      color: #667781;
+    }
+
     /* SCHERMATA LOGIN */
     .welcome-screen {
       position: fixed;
@@ -91,8 +187,13 @@
       color: #e9edef;
     }
 
+    body.light-theme .google-safety-note strong {
+      color: #111b21;
+    }
+
     .welcome-card input,
-    .modal-card input {
+    .modal-card input,
+    .modal-card select {
       width: 100%;
       background: #2a3942;
       border: 1px solid #374751;
@@ -105,8 +206,13 @@
       text-align: center;
     }
 
+    .modal-card select {
+      text-align: left;
+    }
+
     .welcome-card input:focus,
-    .modal-card input:focus {
+    .modal-card input:focus,
+    .modal-card select:focus {
       border-color: #00a884;
     }
 
@@ -231,6 +337,7 @@
       font-size: 0.82rem;
     }
 
+    .settings-btn,
     .logout-btn {
       background: #2a3942;
       color: #e9edef;
@@ -291,6 +398,11 @@
       flex-shrink: 0;
     }
 
+    .avatar.support-avatar {
+      background: #f59e0b;
+      color: #111b21;
+    }
+
     .room-info {
       flex: 1;
       min-width: 0;
@@ -299,12 +411,17 @@
     .room-top {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 6px;
       margin-bottom: 3px;
     }
 
     .room-name {
       font-weight: 600;
       font-size: 0.98rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .room-code {
@@ -314,6 +431,7 @@
       background: #17242b;
       padding: 2px 6px;
       border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .room-last {
@@ -451,7 +569,7 @@
       cursor: pointer;
     }
 
-    /* MODALE CREA / RAGGIUNGI CHAT */
+    /* MODALE CREA / RAGGIUNGI CHAT / IMPOSTAZIONI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -488,6 +606,38 @@
       margin-bottom: 18px;
     }
 
+    .setting-label {
+      display: block;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #00a884;
+    }
+
+    .theme-toggle-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .theme-opt-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #374751;
+      background: #2a3942;
+      color: #e9edef;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-opt-btn.active {
+      background: #00a884;
+      color: #111b21;
+      border-color: #00a884;
+    }
+
     .choice-stack {
       display: flex;
       flex-direction: column;
@@ -514,6 +664,11 @@
       background: #2a3942;
       color: #e9edef;
       border: 1px solid #00a884;
+    }
+
+    .choice-support {
+      background: #f59e0b;
+      color: #111b21;
     }
 
     .code-display {
@@ -559,14 +714,14 @@
   <div class="welcome-screen" id="welcomeScreen">
     <div class="welcome-card">
       <div class="welcome-logo">💬</div>
-      <h1>Benvenuto in FRA Chat</h1>
-      <p>Scrivi il tuo nome e riceverai un username unico.</p>
-      <div class="google-safety-note">
+      <h1 id="tWelcomeTitle">Benvenuto in FRA Chat</h1>
+      <p id="tWelcomeSub">Scrivi il tuo nome e riceverai un username unico.</p>
+      <div class="google-safety-note" id="tSafetyNote">
         <strong>Chat amatoriale tra amici:</strong> progetto personale a scopo dimostrativo. Non inserire password, email o dati personali/sensibili.
       </div>
       <input type="text" id="nameInput" placeholder="Es. FRANCESCO" maxlength="25" autocomplete="off" />
       <div class="preview-box">
-        <div class="preview-label">Il tuo username unico:</div>
+        <div class="preview-label" id="tPreviewLabel">Il tuo username unico:</div>
         <div class="preview-username" id="previewUsername">---</div>
       </div>
       <div class="welcome-actions">
@@ -581,21 +736,22 @@
     <div class="modal-card">
       <!-- Step 1: scelta -->
       <div id="stepChoice">
-        <h2>Nuova Chat</h2>
-        <p>Vuoi creare una nuova stanza o entrare con un codice a 8 cifre?</p>
+        <h2 id="tNewChatTitle">Nuova Chat</h2>
+        <p id="tNewChatSub">Vuoi creare una nuova stanza o entrare con un codice a 8 cifre?</p>
         <div class="choice-stack">
           <button type="button" class="choice-btn choice-create" id="openCreateBtn">➕ Crea una chat</button>
           <button type="button" class="choice-btn choice-join" id="openJoinBtn">🔑 Raggiungi una chat</button>
+          <button type="button" class="choice-btn choice-support" id="requestSupportBtn">🆘 Richiedi assistenza</button>
         </div>
         <button type="button" class="btn-secondary" style="width:100%" id="closeModalBtn1">Annulla</button>
       </div>
 
       <!-- Step 2A: crea chat -->
       <div id="stepCreate" class="hidden-box">
-        <h2>Crea una chat</h2>
-        <p>Dai un nome alla chat (oppure lascia vuoto):</p>
+        <h2 id="tCreateTitle">Crea una chat</h2>
+        <p id="tCreateSub">Dai un nome alla chat (oppure lascia vuoto):</p>
         <input type="text" id="roomTitleInput" placeholder="Es. Amici Calcio" maxlength="30" />
-        <div class="preview-label">Codice a 8 cifre generato:</div>
+        <div class="preview-label" id="tCodeGeneratedLabel">Codice a 8 cifre generato:</div>
         <div class="code-display" id="generatedCodeBox">00000000</div>
         <div class="welcome-actions">
           <button type="button" class="btn-secondary" id="backToChoice1">← Indietro</button>
@@ -605,14 +761,64 @@
 
       <!-- Step 2B: raggiungi chat -->
       <div id="stepJoin" class="hidden-box">
-        <h2>Raggiungi una chat</h2>
-        <p>Inserisci il codice a 8 cifre del tuo amico:</p>
+        <h2 id="tJoinTitle">Raggiungi una chat</h2>
+        <p id="tJoinSub">Inserisci il codice a 8 cifre del tuo amico:</p>
         <input type="text" id="joinCodeInput" placeholder="Es. 10257608" autocomplete="off" />
         <div class="welcome-actions">
           <button type="button" class="btn-secondary" id="backToChoice2">← Indietro</button>
           <button type="button" class="btn-primary" id="confirmJoinBtn">Entra</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODALE IMPOSTAZIONI UTENTE (TEMA + 30 LINGUE) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <h2 id="tSettingsTitle">Impostazioni</h2>
+      <p id="tSettingsSub">Personalizza modalità schermo e lingua.</p>
+
+      <label class="setting-label" id="tThemeLabel">Modalità schermo</label>
+      <div class="theme-toggle-row">
+        <button type="button" class="theme-opt-btn active" id="themeDarkBtn">🌙 Modalità scura</button>
+        <button type="button" class="theme-opt-btn" id="themeLightBtn">☀️ Modalità chiara</button>
+      </div>
+
+      <label class="setting-label" for="languageSelect" id="tLangLabel">Lingua</label>
+      <select id="languageSelect">
+        <option value="Italiano (Italiano)">Italiano (Italiano)</option>
+        <option value="Inglese (English)">Inglese (English)</option>
+        <option value="Francese (Français)">Francese (Français)</option>
+        <option value="Spagnolo (Español)">Spagnolo (Español)</option>
+        <option value="Tedesco (Deutsch)">Tedesco (Deutsch)</option>
+        <option value="Portoghese (Português)">Portoghese (Português)</option>
+        <option value="Olandese (Nederlands)">Olandese (Nederlands)</option>
+        <option value="Polacco (Polski)">Polacco (Polski)</option>
+        <option value="Rumeno (Română)">Rumeno (Română)</option>
+        <option value="Russo (Русский)">Russo (Русский)</option>
+        <option value="Ucraino (Українська)">Ucraino (Українська)</option>
+        <option value="Greco (Ελληνικά)">Greco (Ελληνικά)</option>
+        <option value="Turco (Türkçe)">Turco (Türkçe)</option>
+        <option value="Arabo (العربية)">Arabo (العربية)</option>
+        <option value="Cinese semplificato (简体中文)">Cinese semplificato (简体中文)</option>
+        <option value="Cinese tradizionale (繁體中文)">Cinese tradizionale (繁體中文)</option>
+        <option value="Giapponese (日本語)">Giapponese (日本語)</option>
+        <option value="Coreano (한국어)">Coreano (한국어)</option>
+        <option value="Hindi (हिन्दी)">Hindi (हिन्दी)</option>
+        <option value="Bengalese (বাংলা)">Bengalese (বাংলা)</option>
+        <option value="Vietnamita (Tiếng Việt)">Vietnamita (Tiếng Việt)</option>
+        <option value="Thailandese (ไทย)">Thailandese (ไทย)</option>
+        <option value="Indonesiano (Bahasa Indonesia)">Indonesiano (Bahasa Indonesia)</option>
+        <option value="Svedese (Svenska)">Svedese (Svenska)</option>
+        <option value="Norvegese (Norsk)">Norvegese (Norsk)</option>
+        <option value="Danese (Dansk)">Danese (Dansk)</option>
+        <option value="Finlandese (Suomi)">Finlandese (Suomi)</option>
+        <option value="Ceco (Čeština)">Ceco (Čeština)</option>
+        <option value="Ungherese (Magyar)">Ungherese (Magyar)</option>
+        <option value="Albanese (Shqip)">Albanese (Shqip)</option>
+      </select>
+
+      <button type="button" class="btn-primary" style="width:100%" id="closeSettingsBtn">Chiudi</button>
     </div>
   </div>
 
@@ -629,6 +835,7 @@
         </div>
         <div class="header-btns">
           <button type="button" class="add-btn" id="openModalBtn">+ Chat</button>
+          <button type="button" class="settings-btn" id="openSettingsBtn" title="Impostazioni">⚙</button>
           <button type="button" class="logout-btn" id="switchUserBtn">Esci</button>
         </div>
       </div>
@@ -651,7 +858,7 @@
       </div>
 
       <div class="messages" id="messagesBox">
-        <div class="empty-state">
+        <div class="empty-state" id="tEmptyState">
           Premi <strong>+ Chat</strong> per creare una stanza con codice a 8 cifre oppure inserisci il codice di un tuo amico per iniziare a parlare!
         </div>
       </div>
@@ -689,25 +896,1244 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
+    const TRANSLATIONS = {
+      "Italiano (Italiano)": {
+        welcomeTitle: "Benvenuto in FRA Chat",
+        welcomeSub: "Scrivi il tuo nome e riceverai un username unico.",
+        safetyNote: "<strong>Chat amatoriale tra amici:</strong> progetto personale a scopo dimostrativo. Non inserire password, email o dati personali/sensibili.",
+        namePlaceholder: "Es. FRANCESCO",
+        previewLabel: "Il tuo username unico:",
+        regen: "↻ Cambia",
+        enter: "Entra",
+        newChatTitle: "Nuova Chat",
+        newChatSub: "Vuoi creare una nuova stanza o entrare con un codice a 8 cifre?",
+        createBtn: "➕ Crea una chat",
+        joinBtn: "🔑 Raggiungi una chat",
+        supportBtn: "🆘 Richiedi assistenza",
+        cancel: "Annulla",
+        createTitle: "Crea una chat",
+        createSub: "Dai un nome alla chat (oppure lascia vuoto):",
+        roomPlaceholder: "Es. Amici Calcio",
+        codeGenLabel: "Codice a 8 cifre generato:",
+        back: "← Indietro",
+        confirmCreate: "Crea e apri",
+        joinTitle: "Raggiungi una chat",
+        joinSub: "Inserisci il codice a 8 cifre del tuo amico:",
+        joinPlaceholder: "Es. 10257608",
+        settingsTitle: "Impostazioni",
+        settingsSub: "Personalizza modalità schermo e lingua.",
+        themeLabel: "Modalità schermo",
+        darkTheme: "🌙 Modalità scura",
+        lightTheme: "☀️ Modalità chiara",
+        langLabel: "Lingua",
+        close: "Chiudi",
+        addChat: "+ Chat",
+        logout: "Esci",
+        searchPlaceholder: "Cerca chat o codice...",
+        noChatSelected: "Nessuna chat selezionata",
+        codeBadgeEmpty: "Codice: ---",
+        emptyState: "Premi <strong>+ Chat</strong> per creare una stanza con codice a 8 cifre oppure inserisci il codice di un tuo amico per iniziare a parlare!",
+        msgPlaceholder: "Scrivi un messaggio...",
+        noMessages: "Nessun messaggio ancora. Scrivi il primo messaggio!",
+        supportBadge: "Assistenza"
+      },
+      "Inglese (English)": {
+        welcomeTitle: "Welcome to FRA Chat",
+        welcomeSub: "Enter your name to get a unique username.",
+        safetyNote: "<strong>Casual chat among friends:</strong> personal demo project. Do not enter passwords, emails, or personal/sensitive data.",
+        namePlaceholder: "E.g. FRANCESCO",
+        previewLabel: "Your unique username:",
+        regen: "↻ Change",
+        enter: "Enter",
+        newChatTitle: "New Chat",
+        newChatSub: "Create a new room or join with an 8-digit code?",
+        createBtn: "➕ Create a chat",
+        joinBtn: "🔑 Join a chat",
+        supportBtn: "🆘 Request support",
+        cancel: "Cancel",
+        createTitle: "Create a chat",
+        createSub: "Give the chat a name (or leave blank):",
+        roomPlaceholder: "E.g. Football Friends",
+        codeGenLabel: "Generated 8-digit code:",
+        back: "← Back",
+        confirmCreate: "Create & open",
+        joinTitle: "Join a chat",
+        joinSub: "Enter your friend's 8-digit code:",
+        joinPlaceholder: "E.g. 10257608",
+        settingsTitle: "Settings",
+        settingsSub: "Customize display mode and language.",
+        themeLabel: "Display mode",
+        darkTheme: "🌙 Dark mode",
+        lightTheme: "☀️ Light mode",
+        langLabel: "Language",
+        close: "Close",
+        addChat: "+ Chat",
+        logout: "Log out",
+        searchPlaceholder: "Search chat or code...",
+        noChatSelected: "No chat selected",
+        codeBadgeEmpty: "Code: ---",
+        emptyState: "Press <strong>+ Chat</strong> to create an 8-digit room or enter a friend's code to start chatting!",
+        msgPlaceholder: "Type a message...",
+        noMessages: "No messages yet. Write the first message!",
+        supportBadge: "Support"
+      },
+      "Francese (Français)": {
+        welcomeTitle: "Bienvenue sur FRA Chat",
+        welcomeSub: "Écris ton nom et reçois un pseudo unique.",
+        safetyNote: "<strong>Chat amateur entre amis :</strong> projet personnel de démonstration. N'indique pas de mots de passe, d'e-mails ni de données sensibles.",
+        namePlaceholder: "Ex. FRANCESCO",
+        previewLabel: "Ton pseudo unique :",
+        regen: "↻ Changer",
+        enter: "Entrer",
+        newChatTitle: "Nouveau Chat",
+        newChatSub: "Créer un salon ou rejoindre avec un code à 8 chiffres ?",
+        createBtn: "➕ Créer un chat",
+        joinBtn: "🔑 Rejoindre un chat",
+        supportBtn: "🆘 Demander de l'aide",
+        cancel: "Annuler",
+        createTitle: "Créer un chat",
+        createSub: "Donne un nom au chat (ou laisse vide) :",
+        roomPlaceholder: "Ex. Amis Foot",
+        codeGenLabel: "Code à 8 chiffres généré :",
+        back: "← Retour",
+        confirmCreate: "Créer et ouvrir",
+        joinTitle: "Rejoindre un chat",
+        joinSub: "Entre le code à 8 chiffres de ton ami :",
+        joinPlaceholder: "Ex. 10257608",
+        settingsTitle: "Paramètres",
+        settingsSub: "Personnalise le thème et la langue.",
+        themeLabel: "Mode d'affichage",
+        darkTheme: "🌙 Mode sombre",
+        lightTheme: "☀️ Mode clair",
+        langLabel: "Langue",
+        close: "Fermer",
+        addChat: "+ Chat",
+        logout: "Quitter",
+        searchPlaceholder: "Rechercher un chat ou code...",
+        noChatSelected: "Aucun chat sélectionné",
+        codeBadgeEmpty: "Code : ---",
+        emptyState: "Appuie sur <strong>+ Chat</strong> pour créer un salon à 8 chiffres ou entre le code d'un ami !",
+        msgPlaceholder: "Écris un message...",
+        noMessages: "Aucun message pour l'instant. Écris le premier !",
+        supportBadge: "Assistance"
+      },
+      "Spagnolo (Español)": {
+        welcomeTitle: "Bienvenido a FRA Chat",
+        welcomeSub: "Escribe tu nombre y recibirás un usuario único.",
+        safetyNote: "<strong>Chat amateur entre amigos:</strong> proyecto personal de demostración. No introduzcas contraseñas, correos ni datos sensibles.",
+        namePlaceholder: "Ej. FRANCESCO",
+        previewLabel: "Tu usuario único:",
+        regen: "↻ Cambiar",
+        enter: "Entrar",
+        newChatTitle: "Nuevo Chat",
+        newChatSub: "¿Crear una sala nueva o entrar con un código de 8 dígitos?",
+        createBtn: "➕ Crear un chat",
+        joinBtn: "🔑 Unirse a un chat",
+        supportBtn: "🆘 Solicitar ayuda",
+        cancel: "Cancelar",
+        createTitle: "Crear un chat",
+        createSub: "Ponle un nombre al chat (o déjalo vacío):",
+        roomPlaceholder: "Ej. Amigos Fútbol",
+        codeGenLabel: "Código de 8 dígitos generado:",
+        back: "← Atrás",
+        confirmCreate: "Crear y abrir",
+        joinTitle: "Unirse a un chat",
+        joinSub: "Introduce el código de 8 dígitos de tu amigo:",
+        joinPlaceholder: "Ej. 10257608",
+        settingsTitle: "Ajustes",
+        settingsSub: "Personaliza el modo de pantalla y el idioma.",
+        themeLabel: "Modo de pantalla",
+        darkTheme: "🌙 Modo oscuro",
+        lightTheme: "☀️ Modo claro",
+        langLabel: "Idioma",
+        close: "Cerrar",
+        addChat: "+ Chat",
+        logout: "Salir",
+        searchPlaceholder: "Buscar chat o código...",
+        noChatSelected: "Ningún chat seleccionado",
+        codeBadgeEmpty: "Código: ---",
+        emptyState: "¡Pulsa <strong>+ Chat</strong> para crear una sala de 8 dígitos o introduce el código de un amigo!",
+        msgPlaceholder: "Escribe un mensaje...",
+        noMessages: "Aún no hay mensajes. ¡Escribe el primero!",
+        supportBadge: "Ayuda"
+      },
+      "Tedesco (Deutsch)": {
+        welcomeTitle: "Willkommen bei FRA Chat",
+        welcomeSub: "Gib deinen Namen ein und erhalte einen eindeutigen Benutzernamen.",
+        safetyNote: "<strong>Privater Chat unter Freunden:</strong> persönliches Demoprojekt. Keine Passwörter, E-Mails oder sensiblen Daten eingeben.",
+        namePlaceholder: "Z. B. FRANCESCO",
+        previewLabel: "Dein eindeutiger Benutzername:",
+        regen: "↻ Ändern",
+        enter: "Beitreten",
+        newChatTitle: "Neuer Chat",
+        newChatSub: "Neuen Raum erstellen oder mit 8-stelligem Code beitreten?",
+        createBtn: "➕ Chat erstellen",
+        joinBtn: "🔑 Chat beitreten",
+        supportBtn: "🆘 Hilfe anfordern",
+        cancel: "Abbrechen",
+        createTitle: "Chat erstellen",
+        createSub: "Gib dem Chat einen Namen (oder leer lassen):",
+        roomPlaceholder: "Z. B. Fußballfreunde",
+        codeGenLabel: "Generierter 8-stelliger Code:",
+        back: "← Zurück",
+        confirmCreate: "Erstellen & öffnen",
+        joinTitle: "Chat beitreten",
+        joinSub: "Gib den 8-stelligen Code deines Freundes ein:",
+        joinPlaceholder: "Z. B. 10257608",
+        settingsTitle: "Einstellungen",
+        settingsSub: "Bildschirmmodus und Sprache anpassen.",
+        themeLabel: "Bildschirmmodus",
+        darkTheme: "🌙 Dunkelmodus",
+        lightTheme: "☀️ Hellmodus",
+        langLabel: "Sprache",
+        close: "Schließen",
+        addChat: "+ Chat",
+        logout: "Abmelden",
+        searchPlaceholder: "Chat oder Code suchen...",
+        noChatSelected: "Kein Chat ausgewählt",
+        codeBadgeEmpty: "Code: ---",
+        emptyState: "Drücke <strong>+ Chat</strong>, um einen 8-stelligen Raum zu erstellen oder einen Code einzugeben!",
+        msgPlaceholder: "Nachricht schreiben...",
+        noMessages: "Noch keine Nachrichten. Schreib die erste!",
+        supportBadge: "Hilfe"
+      },
+      "Portoghese (Português)": {
+        welcomeTitle: "Bem-vindo ao FRA Chat",
+        welcomeSub: "Escreve o teu nome e recebe um utilizador único.",
+        safetyNote: "<strong>Chat amador entre amigos:</strong> projeto pessoal de demonstração. Não insiras palavras-passe, e-mails nem dados sensíveis.",
+        namePlaceholder: "Ex. FRANCESCO",
+        previewLabel: "O teu utilizador único:",
+        regen: "↻ Mudar",
+        enter: "Entrar",
+        newChatTitle: "Novo Chat",
+        newChatSub: "Criar uma nova sala ou entrar com código de 8 dígitos?",
+        createBtn: "➕ Criar um chat",
+        joinBtn: "🔑 Entrar num chat",
+        supportBtn: "🆘 Pedir ajuda",
+        cancel: "Cancelar",
+        createTitle: "Criar um chat",
+        createSub: "Dá um nome ao chat (ou deixa em branco):",
+        roomPlaceholder: "Ex. Amigos Futebol",
+        codeGenLabel: "Código de 8 dígitos gerado:",
+        back: "← Voltar",
+        confirmCreate: "Criar e abrir",
+        joinTitle: "Entrar num chat",
+        joinSub: "Insere o código de 8 dígitos do teu amigo:",
+        joinPlaceholder: "Ex. 10257608",
+        settingsTitle: "Definições",
+        settingsSub: "Personaliza o tema e o idioma.",
+        themeLabel: "Modo de ecrã",
+        darkTheme: "🌙 Modo escuro",
+        lightTheme: "☀️ Modo claro",
+        langLabel: "Idioma",
+        close: "Fechar",
+        addChat: "+ Chat",
+        logout: "Sair",
+        searchPlaceholder: "Pesquisar chat ou código...",
+        noChatSelected: "Nenhum chat selecionado",
+        codeBadgeEmpty: "Código: ---",
+        emptyState: "Prime <strong>+ Chat</strong> para criar uma sala de 8 dígitos ou insere o código de um amigo!",
+        msgPlaceholder: "Escreve uma mensagem...",
+        noMessages: "Ainda sem mensagens. Escreve a primeira!",
+        supportBadge: "Ajuda"
+      },
+      "Olandese (Nederlands)": {
+        welcomeTitle: "Welkom bij FRA Chat",
+        welcomeSub: "Typ je naam en ontvang een unieke gebruikersnaam.",
+        safetyNote: "<strong>Vriendenchat:</strong> persoonlijk demoproject. Voer geen wachtwoorden, e-mails of gevoelige gegevens in.",
+        namePlaceholder: "Bijv. FRANCESCO",
+        previewLabel: "Jouw unieke gebruikersnaam:",
+        regen: "↻ Wijzigen",
+        enter: "Starten",
+        newChatTitle: "Nieuwe Chat",
+        newChatSub: "Nieuwe kamer maken of deelnemen met 8-cijferige code?",
+        createBtn: "➕ Chat maken",
+        joinBtn: "🔑 Deelnemen aan chat",
+        supportBtn: "🆘 Hulp vragen",
+        cancel: "Annuleren",
+        createTitle: "Chat maken",
+        createSub: "Geef de chat een naam (of laat leeg):",
+        roomPlaceholder: "Bijv. Voetbalvrienden",
+        codeGenLabel: "Gegenereerde 8-cijferige code:",
+        back: "← Terug",
+        confirmCreate: "Maken & openen",
+        joinTitle: "Deelnemen aan chat",
+        joinSub: "Voer de 8-cijferige code van je vriend in:",
+        joinPlaceholder: "Bijv. 10257608",
+        settingsTitle: "Instellingen",
+        settingsSub: "Pas schermmodus en taal aan.",
+        themeLabel: "Schermmodus",
+        darkTheme: "🌙 Donkere modus",
+        lightTheme: "☀️ Lichte modus",
+        langLabel: "Taal",
+        close: "Sluiten",
+        addChat: "+ Chat",
+        logout: "Uitloggen",
+        searchPlaceholder: "Zoek chat of code...",
+        noChatSelected: "Geen chat geselecteerd",
+        codeBadgeEmpty: "Code: ---",
+        emptyState: "Druk op <strong>+ Chat</strong> om een kamer te maken of voer een code in!",
+        msgPlaceholder: "Typ een bericht...",
+        noMessages: "Nog geen berichten. Stuur het eerste bericht!",
+        supportBadge: "Hulp"
+      },
+      "Polacco (Polski)": {
+        welcomeTitle: "Witamy w FRA Chat",
+        welcomeSub: "Wpisz swoje imię i otrzymaj unikalną nazwę użytkownika.",
+        safetyNote: "<strong>Czat dla znajomych:</strong> osobisty projekt demonstracyjny. Nie wpisuj haseł, e-maili ani danych wrażliwych.",
+        namePlaceholder: "Np. FRANCESCO",
+        previewLabel: "Twoja unikalna nazwa:",
+        regen: "↻ Zmień",
+        enter: "Wejdź",
+        newChatTitle: "Nowy Czat",
+        newChatSub: "Utworzyć nowy pokój czy dołączyć 8-cyfrowym kodem?",
+        createBtn: "➕ Utwórz czat",
+        joinBtn: "🔑 Dołącz do czatu",
+        supportBtn: "🆘 Poproś o pomoc",
+        cancel: "Anuluj",
+        createTitle: "Utwórz czat",
+        createSub: "Nadaj nazwę czatowi (lub zostaw puste):",
+        roomPlaceholder: "Np. Znajomi Piłka",
+        codeGenLabel: "Wygenerowany 8-cyfrowy kod:",
+        back: "← Wstecz",
+        confirmCreate: "Utwórz i otwórz",
+        joinTitle: "Dołącz do czatu",
+        joinSub: "Wpisz 8-cyfrowy kod znajomego:",
+        joinPlaceholder: "Np. 10257608",
+        settingsTitle: "Ustawienia",
+        settingsSub: "Dostosuj motyw i język.",
+        themeLabel: "Tryb ekranu",
+        darkTheme: "🌙 Tryb ciemny",
+        lightTheme: "☀️ Tryb jasny",
+        langLabel: "Język",
+        close: "Zamknij",
+        addChat: "+ Czat",
+        logout: "Wyjdź",
+        searchPlaceholder: "Szukaj czatu lub kodu...",
+        noChatSelected: "Nie wybrano czatu",
+        codeBadgeEmpty: "Kod: ---",
+        emptyState: "Naciśnij <strong>+ Czat</strong>, aby utworzyć pokój lub wpisać kod znajomego!",
+        msgPlaceholder: "Napisz wiadomość...",
+        noMessages: "Brak wiadomości. Napisz pierwszą!",
+        supportBadge: "Pomoc"
+      },
+      "Rumeno (Română)": {
+        welcomeTitle: "Bun venit în FRA Chat",
+        welcomeSub: "Scrie numele tău și vei primi un nume de utilizator unic.",
+        safetyNote: "<strong>Chat între prieteni:</strong> proiect personal demonstrativ. Nu introduce parole, e-mailuri sau date sensibile.",
+        namePlaceholder: "Ex. FRANCESCO",
+        previewLabel: "Numele tău unic:",
+        regen: "↻ Schimbă",
+        enter: "Intră",
+        newChatTitle: "Chat Nou",
+        newChatSub: "Creezi o cameră nouă sau intri cu un cod din 8 cifre?",
+        createBtn: "➕ Creează un chat",
+        joinBtn: "🔑 Intră într-un chat",
+        supportBtn: "🆘 Cere ajutor",
+        cancel: "Anulează",
+        createTitle: "Creează un chat",
+        createSub: "Dă un nume chatului (sau lasă gol):",
+        roomPlaceholder: "Ex. Prieteni Fotbal",
+        codeGenLabel: "Cod de 8 cifre generat:",
+        back: "← Înapoi",
+        confirmCreate: "Creează și deschide",
+        joinTitle: "Intră într-un chat",
+        joinSub: "Introdu codul din 8 cifre al prietenului:",
+        joinPlaceholder: "Ex. 10257608",
+        settingsTitle: "Setări",
+        settingsSub: "Personalizează tema și limba.",
+        themeLabel: "Mod ecran",
+        darkTheme: "🌙 Mod întunecat",
+        lightTheme: "☀️ Mod luminos",
+        langLabel: "Limbă",
+        close: "Închide",
+        addChat: "+ Chat",
+        logout: "Ieși",
+        searchPlaceholder: "Caută chat sau cod...",
+        noChatSelected: "Niciun chat selectat",
+        codeBadgeEmpty: "Cod: ---",
+        emptyState: "Apasă <strong>+ Chat</strong> pentru a crea o cameră sau introdu codul unui prieten!",
+        msgPlaceholder: "Scrie un mesaj...",
+        noMessages: "Niciun mesaj încă. Scrie primul mesaj!",
+        supportBadge: "Ajutor"
+      },
+      "Russo (Русский)": {
+        welcomeTitle: "Добро пожаловать в FRA Chat",
+        welcomeSub: "Введите имя и получите уникальный логин.",
+        safetyNote: "<strong>Чат для друзей:</strong> личный демо-проект. Не вводите пароли, почту или личные данные.",
+        namePlaceholder: "Напр. FRANCESCO",
+        previewLabel: "Ваш уникальный логин:",
+        regen: "↻ Сменить",
+        enter: "Войти",
+        newChatTitle: "Новый чат",
+        newChatSub: "Создать комнату или войти по 8-значному коду?",
+        createBtn: "➕ Создать чат",
+        joinBtn: "🔑 Войти в чат",
+        supportBtn: "🆘 Запросить помощь",
+        cancel: "Отмена",
+        createTitle: "Создать чат",
+        createSub: "Назовите чат (или оставьте пустым):",
+        roomPlaceholder: "Напр. Друзья",
+        codeGenLabel: "Сгенерированный 8-значный код:",
+        back: "← Назад",
+        confirmCreate: "Создать и открыть",
+        joinTitle: "Войти в чат",
+        joinSub: "Введите 8-значный код друга:",
+        joinPlaceholder: "Напр. 10257608",
+        settingsTitle: "Настройки",
+        settingsSub: "Настройте тему и язык.",
+        themeLabel: "Тема экрана",
+        darkTheme: "🌙 Тёмная тема",
+        lightTheme: "☀️ Светлая тема",
+        langLabel: "Язык",
+        close: "Закрыть",
+        addChat: "+ Чат",
+        logout: "Выйти",
+        searchPlaceholder: "Поиск чата или кода...",
+        noChatSelected: "Чат не выбран",
+        codeBadgeEmpty: "Код: ---",
+        emptyState: "Нажмите <strong>+ Чат</strong>, чтобы создать комнату или ввести код друга!",
+        msgPlaceholder: "Напишите сообщение...",
+        noMessages: "Сообщений пока нет. Напишите первым!",
+        supportBadge: "Помощь"
+      },
+      "Ucraino (Українська)": {
+        welcomeTitle: "Ласкаво просимо до FRA Chat",
+        welcomeSub: "Введіть ім'я та отримайте унікальний нікнейм.",
+        safetyNote: "<strong>Чат для друзів:</strong> особистий демо-проєкт. Не вводьте паролі, пошту чи особисті дані.",
+        namePlaceholder: "Напр. FRANCESCO",
+        previewLabel: "Ваш унікальний нікнейм:",
+        regen: "↻ Змінити",
+        enter: "Увійти",
+        newChatTitle: "Новий чат",
+        newChatSub: "Створити кімнату чи приєднатися за 8-значним кодом?",
+        createBtn: "➕ Створити чат",
+        joinBtn: "🔑 Приєднатися",
+        supportBtn: "🆘 Попросити допомогу",
+        cancel: "Скасувати",
+        createTitle: "Створити чат",
+        createSub: "Назвіть чат (або залиште порожнім):",
+        roomPlaceholder: "Напр. Друзі",
+        codeGenLabel: "Згенерований 8-значний код:",
+        back: "← Назад",
+        confirmCreate: "Створити та відкрити",
+        joinTitle: "Приєднатися до чату",
+        joinSub: "Введіть 8-значний код друга:",
+        joinPlaceholder: "Напр. 10257608",
+        settingsTitle: "Налаштування",
+        settingsSub: "Налаштуйте тему та мову.",
+        themeLabel: "Режим екрана",
+        darkTheme: "🌙 Темний режим",
+        lightTheme: "☀️ Світлий режим",
+        langLabel: "Мова",
+        close: "Закрити",
+        addChat: "+ Чат",
+        logout: "Вийти",
+        searchPlaceholder: "Пошук чату або коду...",
+        noChatSelected: "Чат не вибрано",
+        codeBadgeEmpty: "Код: ---",
+        emptyState: "Натисніть <strong>+ Чат</strong>, щоб створити кімнату або ввести код друга!",
+        msgPlaceholder: "Напишіть повідомлення...",
+        noMessages: "Повідомлень ще немає. Напишіть першим!",
+        supportBadge: "Допомога"
+      },
+      "Greco (Ελληνικά)": {
+        welcomeTitle: "Καλώς ήρθατε στο FRA Chat",
+        welcomeSub: "Γράψε το όνομά σου για να πάρεις μοναδικό όνομα χρήστη.",
+        safetyNote: "<strong>Συνομιλία φίλων:</strong> προσωπικό έργο επίδειξης. Μην εισάγετε κωδικούς, email ή ευαίσθητα δεδομένα.",
+        namePlaceholder: "Π.χ. FRANCESCO",
+        previewLabel: "Το μοναδικό σου όνομα:",
+        regen: "↻ Αλλαγή",
+        enter: "Είσοδος",
+        newChatTitle: "Νέα συνομιλία",
+        newChatSub: "Δημιουργία δωματίου ή είσοδος με 8ψήφιο κωδικό;",
+        createBtn: "➕ Δημιουργία",
+        joinBtn: "🔑 Συμμετοχή",
+        supportBtn: "🆘 Αίτημα βοήθειας",
+        cancel: "Ακύρωση",
+        createTitle: "Δημιουργία συνομιλίας",
+        createSub: "Δώσε όνομα στη συνομιλία:",
+        roomPlaceholder: "Π.χ. Φίλοι",
+        codeGenLabel: "8ψήφιος κωδικός:",
+        back: "← Πίσω",
+        confirmCreate: "Δημιουργία & άνοιγμα",
+        joinTitle: "Συμμετοχή σε συνομιλία",
+        joinSub: "Εισήγαγε τον 8ψήφιο κωδικό:",
+        joinPlaceholder: "Π.χ. 10257608",
+        settingsTitle: "Ρυθμίσεις",
+        settingsSub: "Προσαρμογή θέματος και γλώσσας.",
+        themeLabel: "Λειτουργία οθόνης",
+        darkTheme: "🌙 Σκούρο",
+        lightTheme: "☀️ Φωτεινό",
+        langLabel: "Γλώσσα",
+        close: "Κλείσιμο",
+        addChat: "+ Chat",
+        logout: "Έξοδος",
+        searchPlaceholder: "Αναζήτηση...",
+        noChatSelected: "Καμία επιλεγμένη συνομιλία",
+        codeBadgeEmpty: "Κωδικός: ---",
+        emptyState: "Πάτησε <strong>+ Chat</strong> για να δημιουργήσεις δωμάτιο ή βάλε κωδικό φίλου!",
+        msgPlaceholder: "Γράψε ένα μήνυμα...",
+        noMessages: "Δεν υπάρχουν μηνύματα ακόμα.",
+        supportBadge: "Βοήθεια"
+      },
+      "Turco (Türkçe)": {
+        welcomeTitle: "FRA Chat'e Hoş Geldiniz",
+        welcomeSub: "Adını yaz ve benzersiz bir kullanıcı adı al.",
+        safetyNote: "<strong>Arkadaşlar arası sohbet:</strong> kişisel demo projesi. Şifre, e-posta veya hassas bilgi girmeyin.",
+        namePlaceholder: "Örn. FRANCESCO",
+        previewLabel: "Benzersiz kullanıcı adın:",
+        regen: "↻ Değiştir",
+        enter: "Giriş",
+        newChatTitle: "Yeni Sohbet",
+        newChatSub: "Yeni oda oluştur veya 8 haneli kodla katıl?",
+        createBtn: "➕ Sohbet oluştur",
+        joinBtn: "🔑 Sohbete katıl",
+        supportBtn: "🆘 Yardım iste",
+        cancel: "İptal",
+        createTitle: "Sohbet oluştur",
+        createSub: "Sohbete bir ad ver (veya boş bırak):",
+        roomPlaceholder: "Örn. Futbol Arkadaşları",
+        codeGenLabel: "Oluşturulan 8 haneli kod:",
+        back: "← Geri",
+        confirmCreate: "Oluştur ve aç",
+        joinTitle: "Sohbete katıl",
+        joinSub: "Arkadaşının 8 haneli kodunu gir:",
+        joinPlaceholder: "Örn. 10257608",
+        settingsTitle: "Ayarlar",
+        settingsSub: "Ekran modunu ve dili özelleştir.",
+        themeLabel: "Ekran modu",
+        darkTheme: "🌙 Karanlık mod",
+        lightTheme: "☀️ Aydınlık mod",
+        langLabel: "Dil",
+        close: "Kapat",
+        addChat: "+ Sohbet",
+        logout: "Çıkış",
+        searchPlaceholder: "Sohbet veya kod ara...",
+        noChatSelected: "Sohbet seçilmedi",
+        codeBadgeEmpty: "Kod: ---",
+        emptyState: "Oda oluşturmak veya arkadaşının kodunu girmek için <strong>+ Sohbet</strong>'e bas!",
+        msgPlaceholder: "Bir mesaj yaz...",
+        noMessages: "Henüz mesaj yok. İlk mesajı yaz!",
+        supportBadge: "Yardım"
+      },
+      "Arabo (العربية)": {
+        welcomeTitle: "مرحباً بك في FRA Chat",
+        welcomeSub: "اكتب اسمك واحصل على اسم مستخدم فريد.",
+        safetyNote: "<strong>دردشة بين الأصدقاء:</strong> مشروع تجريبي شخصي. لا تدخل كلمات مرور أو بريد إلكتروني أو بيانات حساسة.",
+        namePlaceholder: "مثال: FRANCESCO",
+        previewLabel: "اسم المستخدم الفريد:",
+        regen: "↻ تغيير",
+        enter: "دخول",
+        newChatTitle: "دردشة جديدة",
+        newChatSub: "إنشاء غرفة جديدة أم الدخول برمز من 8 أرقام؟",
+        createBtn: "➕ إنشاء دردشة",
+        joinBtn: "🔑 الانضمام إلى دردشة",
+        supportBtn: "🆘 طلب المساعدة",
+        cancel: "إلغاء",
+        createTitle: "إنشاء دردشة",
+        createSub: "أعطِ اسماً للدردشة:",
+        roomPlaceholder: "مثال: الأصدقاء",
+        codeGenLabel: "الرمز المكون من 8 أرقام:",
+        back: "← رجوع",
+        confirmCreate: "إنشاء وفتح",
+        joinTitle: "الانضمام إلى دردشة",
+        joinSub: "أدخل رمز صديقك المكون من 8 أرقام:",
+        joinPlaceholder: "مثال: 10257608",
+        settingsTitle: "الإعدادات",
+        settingsSub: "تخصيص المظهر واللغة.",
+        themeLabel: "وضع الشاشة",
+        darkTheme: "🌙 الوضع الداكن",
+        lightTheme: "☀️ الوضع الفاتح",
+        langLabel: "اللغة",
+        close: "إغلاق",
+        addChat: "+ دردشة",
+        logout: "خروج",
+        searchPlaceholder: "بحث عن دردشة أو رمز...",
+        noChatSelected: "لم يتم اختيار دردشة",
+        codeBadgeEmpty: "الرمز: ---",
+        emptyState: "اضغط على <strong>+ دردشة</strong> لإنشاء غرفة أو أدخل رمز صديقك!",
+        msgPlaceholder: "اكتب رسالة...",
+        noMessages: "لا توجد رسائل بعد. اكتب أول رسالة!",
+        supportBadge: "مساعدة"
+      },
+      "Cinese semplificato (简体中文)": {
+        welcomeTitle: "欢迎使用 FRA Chat",
+        welcomeSub: "输入你的名字以获取唯一用户名。",
+        safetyNote: "<strong>好友聊天：</strong>个人演示项目。请勿输入密码、邮箱或敏感个人信息。",
+        namePlaceholder: "例如 FRANCESCO",
+        previewLabel: "你的唯一用户名：",
+        regen: "↻ 更换",
+        enter: "进入",
+        newChatTitle: "新建聊天",
+        newChatSub: "创建新房间或使用8位代码加入？",
+        createBtn: "➕ 创建聊天",
+        joinBtn: "🔑 加入聊天",
+        supportBtn: "🆘 请求帮助",
+        cancel: "取消",
+        createTitle: "创建聊天",
+        createSub: "为聊天命名（或留空）：",
+        roomPlaceholder: "例如 足球好友",
+        codeGenLabel: "生成的8位代码：",
+        back: "← 返回",
+        confirmCreate: "创建并打开",
+        joinTitle: "加入聊天",
+        joinSub: "输入好友的8位代码：",
+        joinPlaceholder: "例如 10257608",
+        settingsTitle: "设置",
+        settingsSub: "自定义显示模式和语言。",
+        themeLabel: "显示模式",
+        darkTheme: "🌙 深色模式",
+        lightTheme: "☀️ 浅色模式",
+        langLabel: "语言",
+        close: "关闭",
+        addChat: "+ 聊天",
+        logout: "退出",
+        searchPlaceholder: "搜索聊天或代码...",
+        noChatSelected: "未选择聊天",
+        codeBadgeEmpty: "代码：---",
+        emptyState: "点击 <strong>+ 聊天</strong> 创建8位代码房间或输入好友代码开始聊天！",
+        msgPlaceholder: "输入消息...",
+        noMessages: "暂无消息，发送第一条消息吧！",
+        supportBadge: "帮助"
+      },
+      "Cinese tradizionale (繁體中文)": {
+        welcomeTitle: "歡迎使用 FRA Chat",
+        welcomeSub: "輸入你的名字以獲取唯一使用者名稱。",
+        safetyNote: "<strong>好友聊天：</strong>個人示範專案。請勿輸入密碼、電子郵件或敏感資料。",
+        namePlaceholder: "例如 FRANCESCO",
+        previewLabel: "你的唯一使用者名稱：",
+        regen: "↻ 更換",
+        enter: "進入",
+        newChatTitle: "新增聊天",
+        newChatSub: "建立新房間或使用8位代碼加入？",
+        createBtn: "➕ 建立聊天",
+        joinBtn: "🔑 加入聊天",
+        supportBtn: "🆘 請求協助",
+        cancel: "取消",
+        createTitle: "建立聊天",
+        createSub: "為聊天命名（或留空）：",
+        roomPlaceholder: "例如 足球好友",
+        codeGenLabel: "產生的8位代碼：",
+        back: "← 返回",
+        confirmCreate: "建立並開啟",
+        joinTitle: "加入聊天",
+        joinSub: "輸入好友的8位代碼：",
+        joinPlaceholder: "例如 10257608",
+        settingsTitle: "設定",
+        settingsSub: "自訂顯示模式和語言。",
+        themeLabel: "顯示模式",
+        darkTheme: "🌙 深色模式",
+        lightTheme: "☀️ 淺色模式",
+        langLabel: "語言",
+        close: "關閉",
+        addChat: "+ 聊天",
+        logout: "登出",
+        searchPlaceholder: "搜尋聊天或代碼...",
+        noChatSelected: "未選擇聊天",
+        codeBadgeEmpty: "代碼：---",
+        emptyState: "點擊 <strong>+ 聊天</strong> 建立8位代碼房間或輸入好友代碼開始聊天！",
+        msgPlaceholder: "輸入訊息...",
+        noMessages: "尚無訊息，傳送第一則訊息吧！",
+        supportBadge: "協助"
+      },
+      "Giapponese (日本語)": {
+        welcomeTitle: "FRA Chat へようこそ",
+        welcomeSub: "名前を入力して固有のユーザー名を作成します。",
+        safetyNote: "<strong>友達向けチャット：</strong>個人デモプロジェクトです。パスワードや個人情報・メールは入力しないでください。",
+        namePlaceholder: "例: FRANCESCO",
+        previewLabel: "あなたのユーザー名:",
+        regen: "↻ 変更",
+        enter: "入る",
+        newChatTitle: "新規チャット",
+        newChatSub: "新しいルームを作成するか8桁のコードで参加しますか？",
+        createBtn: "➕ チャット作成",
+        joinBtn: "🔑 チャット参加",
+        supportBtn: "🆘 サポートを依頼",
+        cancel: "キャンセル",
+        createTitle: "チャット作成",
+        createSub: "チャット名を入力（空欄可）:",
+        roomPlaceholder: "例: サッカー仲間",
+        codeGenLabel: "生成された8桁コード:",
+        back: "← 戻る",
+        confirmCreate: "作成して開く",
+        joinTitle: "チャット参加",
+        joinSub: "友達の8桁コードを入力:",
+        joinPlaceholder: "例: 10257608",
+        settingsTitle: "設定",
+        settingsSub: "表示モードと言語を変更します。",
+        themeLabel: "画面モード",
+        darkTheme: "🌙 ダークモード",
+        lightTheme: "☀️ ライトモード",
+        langLabel: "言語",
+        close: "閉じる",
+        addChat: "+ チャット",
+        logout: "ログアウト",
+        searchPlaceholder: "チャットやコードを検索...",
+        noChatSelected: "チャット未選択",
+        codeBadgeEmpty: "コード: ---",
+        emptyState: "<strong>+ チャット</strong> を押してルームを作成するか、友達のコードを入力してください！",
+        msgPlaceholder: "メッセージを入力...",
+        noMessages: "まだメッセージはありません。",
+        supportBadge: "サポート"
+      },
+      "Coreano (한국어)": {
+        welcomeTitle: "FRA Chat에 오신 것을 환영합니다",
+        welcomeSub: "이름을 입력하고 고유한 사용자 이름을 받으세요.",
+        safetyNote: "<strong>친구 채팅:</strong> 개인 데모 프로젝트입니다. 비밀번호, 이메일, 민감한 개인정보를 입력하지 마세요.",
+        namePlaceholder: "예: FRANCESCO",
+        previewLabel: "고유 사용자 이름:",
+        regen: "↻ 변경",
+        enter: "입장",
+        newChatTitle: "새 채팅",
+        newChatSub: "새 방을 만들거나 8자리 코드로 참여할까요?",
+        createBtn: "➕ 채팅 만들기",
+        joinBtn: "🔑 채팅 참여하기",
+        supportBtn: "🆘 지원 요청",
+        cancel: "취소",
+        createTitle: "채팅 만들기",
+        createSub: "채팅 이름 입력 (비워둘 수 있음):",
+        roomPlaceholder: "예: 축구 친구들",
+        codeGenLabel: "생성된 8자리 코드:",
+        back: "← 뒤로",
+        confirmCreate: "만들고 열기",
+        joinTitle: "채팅 참여하기",
+        joinSub: "친구의 8자리 코드를 입력하세요:",
+        joinPlaceholder: "예: 10257608",
+        settingsTitle: "설정",
+        settingsSub: "화면 모드와 언어를 설정하세요.",
+        themeLabel: "화면 모드",
+        darkTheme: "🌙 다크 모드",
+        lightTheme: "☀️ 라이트 모드",
+        langLabel: "언어",
+        close: "닫기",
+        addChat: "+ 채팅",
+        logout: "나가기",
+        searchPlaceholder: "채팅 또는 코드 검색...",
+        noChatSelected: "선택된 채팅 없음",
+        codeBadgeEmpty: "코드: ---",
+        emptyState: "<strong>+ 채팅</strong>을 눌러 방을 만들거나 친구의 코드를 입력하세요!",
+        msgPlaceholder: "메시지 입력...",
+        noMessages: "아직 메시지가 없습니다.",
+        supportBadge: "지원"
+      },
+      "Hindi (हिन्दी)": {
+        welcomeTitle: "FRA Chat में स्वागत है",
+        welcomeSub: "अपना नाम लिखें और एक यूनिक यूज़रनेम पाएं।",
+        safetyNote: "<strong>दोस्तों के बीच चैट:</strong> व्यक्तिगत डेमो प्रोजेक्ट। पासवर्ड, ईमेल या संवेदनशील जानकारी न डालें।",
+        namePlaceholder: "उदा. FRANCESCO",
+        previewLabel: "आपका यूनिक यूज़रनेम:",
+        regen: "↻ बदलें",
+        enter: "प्रवेश करें",
+        newChatTitle: "नई चैट",
+        newChatSub: "नया रूम बनाएं या 8 अंकों के कोड से जुड़ें?",
+        createBtn: "➕ चैट बनाएं",
+        joinBtn: "🔑 चैट से जुड़ें",
+        supportBtn: "🆘 सहायता मांगें",
+        cancel: "रद्द करें",
+        createTitle: "चैट बनाएं",
+        createSub: "चैट का नाम दें (या खाली छोड़ें):",
+        roomPlaceholder: "उदा. दोस्त",
+        codeGenLabel: "8 अंकों का कोड:",
+        back: "← पीछे",
+        confirmCreate: "बनाएं और खोलें",
+        joinTitle: "चैट से जुड़ें",
+        joinSub: "अपने दोस्त का 8 अंकों का कोड डालें:",
+        joinPlaceholder: "उदा. 10257608",
+        settingsTitle: "सेटिंग्स",
+        settingsSub: "थीम और भाषा चुनें।",
+        themeLabel: "स्क्रीन मोड",
+        darkTheme: "🌙 डार्क मोड",
+        lightTheme: "☀️ लाइट मोड",
+        langLabel: "भाषा",
+        close: "बंद करें",
+        addChat: "+ चैट",
+        logout: "बाहर निकलें",
+        searchPlaceholder: "चैट या कोड खोजें...",
+        noChatSelected: "कोई चैट नहीं चुनी गई",
+        codeBadgeEmpty: "कोड: ---",
+        emptyState: "रूम बनाने या कोड डालने के लिए <strong>+ चैट</strong> दबाएं!",
+        msgPlaceholder: "संदेश लिखें...",
+        noMessages: "अभी तक कोई संदेश नहीं।",
+        supportBadge: "सहायता"
+      },
+      "Bengalese (বাংলা)": {
+        welcomeTitle: "FRA Chat-এ স্বাগতম",
+        welcomeSub: "আপনার নাম লিখুন এবং একটি ইউনিক ইউজারনেম পান।",
+        safetyNote: "<strong>বন্ধুদের চ্যাট:</strong> ব্যক্তিগত ডেমো প্রজেক্ট। পাসওয়ার্ড, ইমেইল বা সংবেদনশীল তথ্য দেবেন না।",
+        namePlaceholder: "যেমন FRANCESCO",
+        previewLabel: "আপনার ইউনিক ইউজারনেম:",
+        regen: "↻ পরিবর্তন",
+        enter: "প্রবেশ করুন",
+        newChatTitle: "নতুন চ্যাট",
+        newChatSub: "নতুন রুম তৈরি করবেন নাকি ৮ সংখ্যার কোড দিয়ে যোগ দেবেন?",
+        createBtn: "➕ চ্যাট তৈরি করুন",
+        joinBtn: "🔑 চ্যাটে যোগ দিন",
+        supportBtn: "🆘 সহায়তা চান",
+        cancel: "বাতিল",
+        createTitle: "চ্যাট তৈরি করুন",
+        createSub: "চ্যাটের নাম দিন (বা খালি রাখুন):",
+        roomPlaceholder: "যেমন বন্ধুরা",
+        codeGenLabel: "৮ সংখ্যার কোড:",
+        back: "← পিছনে",
+        confirmCreate: "তৈরি ও খুলুন",
+        joinTitle: "চ্যাটে যোগ দিন",
+        joinSub: "বন্ধুর ৮ সংখ্যার কোড দিন:",
+        joinPlaceholder: "যেমন 10257608",
+        settingsTitle: "সেটিংস",
+        settingsSub: "থিম ও ভাষা নির্বাচন করুন।",
+        themeLabel: "স্ক্রিন মোড",
+        darkTheme: "🌙 ডার্ক মোড",
+        lightTheme: "☀️ লাইট মোড",
+        langLabel: "ভাষা",
+        close: "বন্ধ করুন",
+        addChat: "+ চ্যাট",
+        logout: "প্রস্থান",
+        searchPlaceholder: "চ্যাট বা কোড খুঁজুন...",
+        noChatSelected: "কোনো চ্যাট নির্বাচিত নয়",
+        codeBadgeEmpty: "কোড: ---",
+        emptyState: "রুম তৈরি করতে বা কোড দিতে <strong>+ চ্যাট</strong> চাপুন!",
+        msgPlaceholder: "বার্তা লিখুন...",
+        noMessages: "এখনো কোনো বার্তা নেই।",
+        supportBadge: "সহায়তা"
+      },
+      "Vietnamita (Tiếng Việt)": {
+        welcomeTitle: "Chào mừng đến với FRA Chat",
+        welcomeSub: "Nhập tên của bạn để nhận tên người dùng duy nhất.",
+        safetyNote: "<strong>Trò chuyện bạn bè:</strong> dự án cá nhân thử nghiệm. Không nhập mật khẩu, email hay dữ liệu nhạy cảm.",
+        namePlaceholder: "VD: FRANCESCO",
+        previewLabel: "Tên người dùng duy nhất:",
+        regen: "↻ Đổi",
+        enter: "Vào",
+        newChatTitle: "Trò chuyện mới",
+        newChatSub: "Tạo phòng mới hay tham gia bằng mã 8 chữ số?",
+        createBtn: "➕ Tạo trò chuyện",
+        joinBtn: "🔑 Tham gia trò chuyện",
+        supportBtn: "🆘 Yêu cầu hỗ trợ",
+        cancel: "Hủy",
+        createTitle: "Tạo trò chuyện",
+        createSub: "Đặt tên cho cuộc trò chuyện:",
+        roomPlaceholder: "VD: Bạn bóng đá",
+        codeGenLabel: "Mã 8 chữ số đã tạo:",
+        back: "← Quay lại",
+        confirmCreate: "Tạo và mở",
+        joinTitle: "Tham gia trò chuyện",
+        joinSub: "Nhập mã 8 chữ số của bạn bè:",
+        joinPlaceholder: "VD: 10257608",
+        settingsTitle: "Cài đặt",
+        settingsSub: "Tùy chỉnh giao diện và ngôn ngữ.",
+        themeLabel: "Chế độ màn hình",
+        darkTheme: "🌙 Chế độ tối",
+        lightTheme: "☀️ Chế độ sáng",
+        langLabel: "Ngôn ngữ",
+        close: "Đóng",
+        addChat: "+ Chat",
+        logout: "Thoát",
+        searchPlaceholder: "Tìm trò chuyện hoặc mã...",
+        noChatSelected: "Chưa chọn cuộc trò chuyện",
+        codeBadgeEmpty: "Mã: ---",
+        emptyState: "Nhấn <strong>+ Chat</strong> để tạo phòng hoặc nhập mã của bạn bè!",
+        msgPlaceholder: "Nhập tin nhắn...",
+        noMessages: "Chưa có tin nhắn nào.",
+        supportBadge: "Hỗ trợ"
+      },
+      "Thailandese (ไทย)": {
+        welcomeTitle: "ยินดีต้อนรับสู่ FRA Chat",
+        welcomeSub: "พิมพ์ชื่อของคุณเพื่อรับชื่อผู้ใช้ที่ไม่ซ้ำใคร",
+        safetyNote: "<strong>แชทสำหรับเพื่อน:</strong> โปรเจกต์ทดลองส่วนตัว กรุณาอย่ากรอกรหัสผ่าน อีเมล หรือข้อมูลสำคัญ",
+        namePlaceholder: "เช่น FRANCESCO",
+        previewLabel: "ชื่อผู้ใช้ของคุณ:",
+        regen: "↻ เปลี่ยน",
+        enter: "เข้าสู่ระบบ",
+        newChatTitle: "แชทใหม่",
+        newChatSub: "สร้างห้องใหม่หรือเข้าร่วมด้วยรหัส 8 หลัก?",
+        createBtn: "➕ สร้างแชท",
+        joinBtn: "🔑 เข้าร่วมแชท",
+        supportBtn: "🆘 ขอความช่วยเหลือ",
+        cancel: "ยกเลิก",
+        createTitle: "สร้างแชท",
+        createSub: "ตั้งชื่อแชท (หรือเว้นว่างไว้):",
+        roomPlaceholder: "เช่น เพื่อนฟุตบอล",
+        codeGenLabel: "รหัส 8 หลักที่สร้าง:",
+        back: "← กลับ",
+        confirmCreate: "สร้างและเปิด",
+        joinTitle: "เข้าร่วมแชท",
+        joinSub: "กรอกรหัส 8 หลักของเพื่อน:",
+        joinPlaceholder: "เช่น 10257608",
+        settingsTitle: "การตั้งค่า",
+        settingsSub: "ปรับแต่งโหมดหน้าจอและภาษา",
+        themeLabel: "โหมดหน้าจอ",
+        darkTheme: "🌙 โหมดมืด",
+        lightTheme: "☀️ โหมดสว่าง",
+        langLabel: "ภาษา",
+        close: "ปิด",
+        addChat: "+ แชท",
+        logout: "ออก",
+        searchPlaceholder: "ค้นหาแชทหรือรหัส...",
+        noChatSelected: "ยังไม่ได้เลือกแชท",
+        codeBadgeEmpty: "รหัส: ---",
+        emptyState: "กด <strong>+ แชท</strong> เพื่อสร้างห้องหรือใส่รหัสของเพื่อน!",
+        msgPlaceholder: "พิมพ์ข้อความ...",
+        noMessages: "ยังไม่มีข้อความ",
+        supportBadge: "ช่วยเหลือ"
+      },
+      "Indonesiano (Bahasa Indonesia)": {
+        welcomeTitle: "Selamat datang di FRA Chat",
+        welcomeSub: "Tulis namamu dan dapatkan username unik.",
+        safetyNote: "<strong>Obrolan teman:</strong> proyek demo pribadi. Jangan masukkan kata sandi, email, atau data sensitif.",
+        namePlaceholder: "Cth. FRANCESCO",
+        previewLabel: "Username unikmu:",
+        regen: "↻ Ganti",
+        enter: "Masuk",
+        newChatTitle: "Obrolan Baru",
+        newChatSub: "Buat ruang baru atau gabung dengan kode 8 digit?",
+        createBtn: "➕ Buat obrolan",
+        joinBtn: "🔑 Gabung obrolan",
+        supportBtn: "🆘 Minta bantuan",
+        cancel: "Batal",
+        createTitle: "Buat obrolan",
+        createSub: "Beri nama obrolan (atau biarkan kosong):",
+        roomPlaceholder: "Cth. Teman Bola",
+        codeGenLabel: "Kode 8 digit dibuat:",
+        back: "← Kembali",
+        confirmCreate: "Buat & buka",
+        joinTitle: "Gabung obrolan",
+        joinSub: "Masukkan kode 8 digit temanmu:",
+        joinPlaceholder: "Cth. 10257608",
+        settingsTitle: "Pengaturan",
+        settingsSub: "Atur mode layar dan bahasa.",
+        themeLabel: "Mode layar",
+        darkTheme: "🌙 Mode gelap",
+        lightTheme: "☀️ Mode terang",
+        langLabel: "Bahasa",
+        close: "Tutup",
+        addChat: "+ Chat",
+        logout: "Keluar",
+        searchPlaceholder: "Cari obrolan atau kode...",
+        noChatSelected: "Belum ada obrolan dipilih",
+        codeBadgeEmpty: "Kode: ---",
+        emptyState: "Tekan <strong>+ Chat</strong> untuk membuat ruang atau masukkan kode temanmu!",
+        msgPlaceholder: "Tulis pesan...",
+        noMessages: "Belum ada pesan.",
+        supportBadge: "Bantuan"
+      },
+      "Svedese (Svenska)": {
+        welcomeTitle: "Välkommen till FRA Chat",
+        welcomeSub: "Skriv ditt namn och få ett unikt användarnamn.",
+        safetyNote: "<strong>Vänchatt:</strong> personligt demoprojekt. Ange inte lösenord, e-post eller känsliga uppgifter.",
+        namePlaceholder: "T.ex. FRANCESCO",
+        previewLabel: "Ditt unika användarnamn:",
+        regen: "↻ Byt",
+        enter: "Gå in",
+        newChatTitle: "Ny chatt",
+        newChatSub: "Skapa ett nytt rum eller gå med med en 8-siffrig kod?",
+        createBtn: "➕ Skapa chatt",
+        joinBtn: "🔑 Gå med i chatt",
+        supportBtn: "🆘 Begär hjälp",
+        cancel: "Avbryt",
+        createTitle: "Skapa chatt",
+        createSub: "Ge chatten ett namn (eller lämna tomt):",
+        roomPlaceholder: "T.ex. Fotbollsvänner",
+        codeGenLabel: "Genererad 8-siffrig kod:",
+        back: "← Tillbaka",
+        confirmCreate: "Skapa & öppna",
+        joinTitle: "Gå med i chatt",
+        joinSub: "Ange din väns 8-siffriga kod:",
+        joinPlaceholder: "T.ex. 10257608",
+        settingsTitle: "Inställningar",
+        settingsSub: "Anpassa skärmläge och språk.",
+        themeLabel: "Skärmläge",
+        darkTheme: "🌙 Mörkt läge",
+        lightTheme: "☀️ Ljust läge",
+        langLabel: "Språk",
+        close: "Stäng",
+        addChat: "+ Chatt",
+        logout: "Logga ut",
+        searchPlaceholder: "Sök chatt eller kod...",
+        noChatSelected: "Ingen chatt vald",
+        codeBadgeEmpty: "Kod: ---",
+        emptyState: "Tryck på <strong>+ Chatt</strong> för att skapa ett rum eller ange en kod!",
+        msgPlaceholder: "Skriv ett meddelande...",
+        noMessages: "Inga meddelanden ännu.",
+        supportBadge: "Hjälp"
+      },
+      "Norvegese (Norsk)": {
+        welcomeTitle: "Velkommen til FRA Chat",
+        welcomeSub: "Skriv navnet ditt og få et unikt brukernavn.",
+        safetyNote: "<strong>Vennechat:</strong> personlig demoprosjekt. Ikke skriv inn passord, e-post eller sensitive data.",
+        namePlaceholder: "F.eks. FRANCESCO",
+        previewLabel: "Ditt unike brukernavn:",
+        regen: "↻ Bytt",
+        enter: "Bli med",
+        newChatTitle: "Ny chat",
+        newChatSub: "Opprett et nytt rom eller bli med med en 8-sifret kode?",
+        createBtn: "➕ Opprett chat",
+        joinBtn: "🔑 Bli med i chat",
+        supportBtn: "🆘 Be om hjelp",
+        cancel: "Avbryt",
+        createTitle: "Opprett chat",
+        createSub: "Gi chatten et navn (eller la stå tomt):",
+        roomPlaceholder: "F.eks. Fotballvenner",
+        codeGenLabel: "Generert 8-sifret kode:",
+        back: "← Tilbake",
+        confirmCreate: "Opprett og åpne",
+        joinTitle: "Bli med i chat",
+        joinSub: "Skriv inn vennens 8-sifrede kode:",
+        joinPlaceholder: "F.eks. 10257608",
+        settingsTitle: "Innstillinger",
+        settingsSub: "Tilpass skjermmodus og språk.",
+        themeLabel: "Skjermmodus",
+        darkTheme: "🌙 Mørk modus",
+        lightTheme: "☀️ Lys modus",
+        langLabel: "Språk",
+        close: "Lukk",
+        addChat: "+ Chat",
+        logout: "Logg ut",
+        searchPlaceholder: "Søk etter chat eller kode...",
+        noChatSelected: "Ingen chat valgt",
+        codeBadgeEmpty: "Kode: ---",
+        emptyState: "Trykk på <strong>+ Chat</strong> for å opprette et rom eller skrive inn en kode!",
+        msgPlaceholder: "Skriv en melding...",
+        noMessages: "Ingen meldinger ennå.",
+        supportBadge: "Hjelp"
+      },
+      "Danese (Dansk)": {
+        welcomeTitle: "Velkommen til FRA Chat",
+        welcomeSub: "Skriv dit navn og få et unikt brugernavn.",
+        safetyNote: "<strong>Vennechat:</strong> personligt demoprojekt. Indtast ikke adgangskoder, e-mails eller følsomme data.",
+        namePlaceholder: "F.eks. FRANCESCO",
+        previewLabel: "Dit unikke brugernavn:",
+        regen: "↻ Skift",
+        enter: "Start",
+        newChatTitle: "Ny chat",
+        newChatSub: "Opret et nyt rum eller deltag med en 8-cifret kode?",
+        createBtn: "➕ Opret chat",
+        joinBtn: "🔑 Deltag i chat",
+        supportBtn: "🆘 Anmod om hjælp",
+        cancel: "Annuller",
+        createTitle: "Opret chat",
+        createSub: "Giv chatten et navn (eller lad stå tomt):",
+        roomPlaceholder: "F.eks. Fodboldvenner",
+        codeGenLabel: "Genereret 8-cifret kode:",
+        back: "← Tilbage",
+        confirmCreate: "Opret og åbn",
+        joinTitle: "Deltag i chat",
+        joinSub: "Indtast din vens 8-cifrede kode:",
+        joinPlaceholder: "F.eks. 10257608",
+        settingsTitle: "Indstillinger",
+        settingsSub: "Tilpas skærmtilstand og sprog.",
+        themeLabel: "Skærmtilstand",
+        darkTheme: "🌙 Mørk tilstand",
+        lightTheme: "☀️ Lys tilstand",
+        langLabel: "Sprog",
+        close: "Luk",
+        addChat: "+ Chat",
+        logout: "Log ud",
+        searchPlaceholder: "Søg chat eller kode...",
+        noChatSelected: "Ingen chat valgt",
+        codeBadgeEmpty: "Kode: ---",
+        emptyState: "Tryk på <strong>+ Chat</strong> for at oprette et rum eller indtaste en kode!",
+        msgPlaceholder: "Skriv en besked...",
+        noMessages: "Ingen beskeder endnu.",
+        supportBadge: "Hjælp"
+      },
+      "Finlandese (Suomi)": {
+        welcomeTitle: "Tervetuloa FRA Chatiin",
+        welcomeSub: "Kirjoita nimesi ja saat yksilöllisen käyttäjätunnuksen.",
+        safetyNote: "<strong>Kaverichatti:</strong> henkilökohtainen demoprojekti. Älä syötä salasanoja, sähköposteja tai arkaluontoisia tietoja.",
+        namePlaceholder: "Esim. FRANCESCO",
+        previewLabel: "Yksilöllinen käyttäjätunnuksesi:",
+        regen: "↻ Vaihda",
+        enter: "Siirry",
+        newChatTitle: "Uusi keskustelu",
+        newChatSub: "Luo uusi huone tai liity 8-numeroisella koodilla?",
+        createBtn: "➕ Luo keskustelu",
+        joinBtn: "🔑 Liity keskusteluun",
+        supportBtn: "🆘 Pyydä apua",
+        cancel: "Peruuta",
+        createTitle: "Luo keskustelu",
+        createSub: "Anna keskustelulle nimi (tai jätä tyhjäksi):",
+        roomPlaceholder: "Esim. Jalkapallokaverit",
+        codeGenLabel: "Luotu 8-numeroinen koodi:",
+        back: "← Takaisin",
+        confirmCreate: "Luo ja avaa",
+        joinTitle: "Liity keskusteluun",
+        joinSub: "Syötä kaverisi 8-numeroinen koodi:",
+        joinPlaceholder: "Esim. 10257608",
+        settingsTitle: "Asetukset",
+        settingsSub: "Mukauta näyttötilaa ja kieltä.",
+        themeLabel: "Näyttötila",
+        darkTheme: "🌙 Tumma tila",
+        lightTheme: "☀️ Vaalea tila",
+        langLabel: "Kieli",
+        close: "Sulje",
+        addChat: "+ Chat",
+        logout: "Poistu",
+        searchPlaceholder: "Etsi keskustelua tai koodia...",
+        noChatSelected: "Ei valittua keskustelua",
+        codeBadgeEmpty: "Koodi: ---",
+        emptyState: "Paina <strong>+ Chat</strong> luodaksesi huoneen tai syöttääksesi kaverin koodin!",
+        msgPlaceholder: "Kirjoita viesti...",
+        noMessages: "Ei vielä viestejä.",
+        supportBadge: "Apu"
+      },
+      "Ceco (Čeština)": {
+        welcomeTitle: "Vítejte ve FRA Chat",
+        welcomeSub: "Napište své jméno a získejte jedinečné uživatelské jméno.",
+        safetyNote: "<strong>Chat pro přátele:</strong> osobní ukázkový projekt. Nezadávejte hesla, e-maily ani citlivé údaje.",
+        namePlaceholder: "Např. FRANCESCO",
+        previewLabel: "Vaše jedinečné jméno:",
+        regen: "↻ Změnit",
+        enter: "Vstoupit",
+        newChatTitle: "Nový chat",
+        newChatSub: "Vytvořit novou místnost nebo se připojit 8místným kódem?",
+        createBtn: "➕ Vytvořit chat",
+        joinBtn: "🔑 Připojit se k chatu",
+        supportBtn: "🆘 Požádat o pomoc",
+        cancel: "Zrušit",
+        createTitle: "Vytvořit chat",
+        createSub: "Pojmenujte chat (nebo nechte prázdné):",
+        roomPlaceholder: "Např. Fotbal přátelé",
+        codeGenLabel: "Vygenerovaný 8místný kód:",
+        back: "← Zpět",
+        confirmCreate: "Vytvořit a otevřít",
+        joinTitle: "Připojit se k chatu",
+        joinSub: "Zadejte 8místný kód přítele:",
+        joinPlaceholder: "Např. 10257608",
+        settingsTitle: "Nastavení",
+        settingsSub: "Upravte režim obrazovky a jazyk.",
+        themeLabel: "Režim obrazovky",
+        darkTheme: "🌙 Tmavý režim",
+        lightTheme: "☀️ Světlý režim",
+        langLabel: "Jazyk",
+        close: "Zavřít",
+        addChat: "+ Chat",
+        logout: "Odhlásit",
+        searchPlaceholder: "Hledat chat nebo kód...",
+        noChatSelected: "Nevybrán žádný chat",
+        codeBadgeEmpty: "Kód: ---",
+        emptyState: "Stiskněte <strong>+ Chat</strong> pro vytvoření místnosti nebo zadejte kód přítele!",
+        msgPlaceholder: "Napište zprávu...",
+        noMessages: "Zatím žádné zprávy.",
+        supportBadge: "Pomoc"
+      },
+      "Ungherese (Magyar)": {
+        welcomeTitle: "Üdvözlünk a FRA Chatben",
+        welcomeSub: "Írd be a neved és kapj egyedi felhasználónevet.",
+        safetyNote: "<strong>Baráti csevegő:</strong> személyes demó projekt. Ne adj meg jelszavakat, e-mail címeket vagy érzékeny adatokat.",
+        namePlaceholder: "Pl. FRANCESCO",
+        previewLabel: "Egyedi felhasználóneved:",
+        regen: "↻ Csere",
+        enter: "Belépés",
+        newChatTitle: "Új csevegés",
+        newChatSub: "Új szoba létrehozása vagy belépés 8 jegyű kóddal?",
+        createBtn: "➕ Csevegés létrehozása",
+        joinBtn: "🔑 Csatlakozás csevegéshez",
+        supportBtn: "🆘 Segítség kérése",
+        cancel: "Mégse",
+        createTitle: "Csevegés létrehozása",
+        createSub: "Adj nevet a csevegésnek (vagy hagyd üresen):",
+        roomPlaceholder: "Pl. Foci barátok",
+        codeGenLabel: "Generált 8 jegyű kód:",
+        back: "← Vissza",
+        confirmCreate: "Létrehozás és megnyitás",
+        joinTitle: "Csatlakozás csevegéshez",
+        joinSub: "Add meg a barátod 8 jegyű kódját:",
+        joinPlaceholder: "Pl. 10257608",
+        settingsTitle: "Beállítások",
+        settingsSub: "Képernyőmód és nyelv beállítása.",
+        themeLabel: "Képernyőmód",
+        darkTheme: "🌙 Sötét mód",
+        lightTheme: "☀️ Világos mód",
+        langLabel: "Nyelv",
+        close: "Bezárás",
+        addChat: "+ Chat",
+        logout: "Kilépés",
+        searchPlaceholder: "Csevegés vagy kód keresése...",
+        noChatSelected: "Nincs kiválasztott csevegés",
+        codeBadgeEmpty: "Kód: ---",
+        emptyState: "Nyomd meg a <strong>+ Chat</strong> gombot szoba létrehozásához vagy kód megadásához!",
+        msgPlaceholder: "Írj üzenetet...",
+        noMessages: "Még nincsenek üzenetek.",
+        supportBadge: "Segítség"
+      },
+      "Albanese (Shqip)": {
+        welcomeTitle: "Mirë se vini në FRA Chat",
+        welcomeSub: "Shkruaj emrin tënd dhe merr një emër përdoruesi unik.",
+        safetyNote: "<strong>Bisedë mes miqsh:</strong> projekt personal demonstrues. Mos vendos fjalëkalime, email-e apo të dhëna të ndjeshme.",
+        namePlaceholder: "P.sh. FRANCESCO",
+        previewLabel: "Emri yt unik:",
+        regen: "↻ Ndrysho",
+        enter: "Hyr",
+        newChatTitle: "Bisedë e re",
+        newChatSub: "Krijo një dhomë të re apo hyr me kod 8-shifror?",
+        createBtn: "➕ Krijo një bisedë",
+        joinBtn: "🔑 Bashkohu në bisedë",
+        supportBtn: "🆘 Kërko ndihmë",
+        cancel: "Anulo",
+        createTitle: "Krijo një bisedë",
+        createSub: "Jepi një emër bisedës (ose lëre bosh):",
+        roomPlaceholder: "P.sh. Miqtë e futbollit",
+        codeGenLabel: "Kodi 8-shifror i gjeneruar:",
+        back: "← Prapa",
+        confirmCreate: "Krijo dhe hap",
+        joinTitle: "Bashkohu në bisedë",
+        joinSub: "Vendos kodin 8-shifror të mikut tënd:",
+        joinPlaceholder: "P.sh. 10257608",
+        settingsTitle: "Cilësimet",
+        settingsSub: "Personalizo pamjen dhe gjuhën.",
+        themeLabel: "Modaliteti i ekranit",
+        darkTheme: "🌙 Modaliteti i errët",
+        lightTheme: "☀️ Modaliteti i ndritshëm",
+        langLabel: "Gjuha",
+        close: "Mbyll",
+        addChat: "+ Chat",
+        logout: "Dil",
+        searchPlaceholder: "Kërko bisedë ose kod...",
+        noChatSelected: "Asnjë bisedë e zgjedhur",
+        codeBadgeEmpty: "Kodi: ---",
+        emptyState: "Shtyp <strong>+ Chat</strong> për të krijuar një dhomë ose vendos kodin e një miku!",
+        msgPlaceholder: "Shkruaj një mesazh...",
+        noMessages: "Ende asnjë mesazh.",
+        supportBadge: "Ndihmë"
+      }
+    };
+
     let usedUsernames = JSON.parse(localStorage.getItem("fra_used_usernames")) || [];
     let currentUser = JSON.parse(localStorage.getItem("fra_current_user")) || null;
     let myRooms = JSON.parse(localStorage.getItem("fra_my_rooms")) || [];
     let activeCode = myRooms[0]?.code || null;
     let currentMessagesRef = null;
+    let supportListenerRef = null;
+
+    let savedTheme = localStorage.getItem("fra_theme") || "dark";
+    let savedLanguage = localStorage.getItem("fra_language") || "Italiano (Italiano)";
+
+    function t(key) {
+      const pack = TRANSLATIONS[savedLanguage] || TRANSLATIONS["Italiano (Italiano)"];
+      return pack[key] || TRANSLATIONS["Italiano (Italiano)"][key] || key;
+    }
+
+    function isAdminUser(user) {
+      return Boolean(user && user.name === "ADMIN.COM");
+    }
 
     function generateUniqueUsername(rawName) {
-      const clean = rawName.trim().toLowerCase().replace(/[^a-zàèéìòù]/g, "");
+      const trimmed = rawName.trim();
+      if (!trimmed) return "---";
+      if (trimmed === "ADMIN.COM") return "ADMIN.COM";
+
+      const clean = trimmed.toLowerCase().replace(/[^a-zàèéìòù]/g, "");
       if (!clean) return "---";
 
-      const first = clean[0];
-      const second = clean.length > 1 ? clean[1] : "x";
-      const prefix = `${first}.${second}`;
+      const first4 = clean.slice(0, 4).padEnd(4, "x");
+      const prefix = `${first4}.`;
       const chars = "0123456789abcdefghijklmnopqrstuvwxyz#$*!_-@&";
       let candidate = "";
 
       do {
         let suffix = "";
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 3; i++) {
           suffix += chars[Math.floor(Math.random() * chars.length)];
         }
         candidate = prefix + suffix;
@@ -751,6 +2177,101 @@
     const generatedCodeBox = document.getElementById("generatedCodeBox");
     const joinCodeInput = document.getElementById("joinCodeInput");
 
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const themeDarkBtn = document.getElementById("themeDarkBtn");
+    const themeLightBtn = document.getElementById("themeLightBtn");
+    const languageSelect = document.getElementById("languageSelect");
+
+    function applyTranslations() {
+      document.getElementById("tWelcomeTitle").textContent = t("welcomeTitle");
+      document.getElementById("tWelcomeSub").textContent = t("welcomeSub");
+      document.getElementById("tSafetyNote").innerHTML = t("safetyNote");
+      nameInput.placeholder = t("namePlaceholder");
+      document.getElementById("tPreviewLabel").textContent = t("previewLabel");
+      regenBtn.textContent = t("regen");
+      enterBtn.textContent = t("enter");
+
+      document.getElementById("tNewChatTitle").textContent = t("newChatTitle");
+      document.getElementById("tNewChatSub").textContent = t("newChatSub");
+      document.getElementById("openCreateBtn").textContent = t("createBtn");
+      document.getElementById("openJoinBtn").textContent = t("joinBtn");
+      document.getElementById("requestSupportBtn").textContent = t("supportBtn");
+      document.getElementById("closeModalBtn1").textContent = t("cancel");
+
+      document.getElementById("tCreateTitle").textContent = t("createTitle");
+      document.getElementById("tCreateSub").textContent = t("createSub");
+      roomTitleInput.placeholder = t("roomPlaceholder");
+      document.getElementById("tCodeGeneratedLabel").textContent = t("codeGenLabel");
+      document.getElementById("backToChoice1").textContent = t("back");
+      document.getElementById("confirmCreateBtn").textContent = t("confirmCreate");
+
+      document.getElementById("tJoinTitle").textContent = t("joinTitle");
+      document.getElementById("tJoinSub").textContent = t("joinSub");
+      joinCodeInput.placeholder = t("joinPlaceholder");
+      document.getElementById("backToChoice2").textContent = t("back");
+      document.getElementById("confirmJoinBtn").textContent = t("enter");
+
+      document.getElementById("tSettingsTitle").textContent = t("settingsTitle");
+      document.getElementById("tSettingsSub").textContent = t("settingsSub");
+      document.getElementById("tThemeLabel").textContent = t("themeLabel");
+      themeDarkBtn.textContent = t("darkTheme");
+      themeLightBtn.textContent = t("lightTheme");
+      document.getElementById("tLangLabel").textContent = t("langLabel");
+      closeSettingsBtn.textContent = t("close");
+
+      document.getElementById("openModalBtn").textContent = t("addChat");
+      document.getElementById("switchUserBtn").textContent = t("logout");
+      searchInputEl.placeholder = t("searchPlaceholder");
+      msgInputEl.placeholder = t("msgPlaceholder");
+
+      if (!activeCode) {
+        chatNameEl.textContent = t("noChatSelected");
+        chatCodeBadgeEl.textContent = t("codeBadgeEmpty");
+        const emptyEl = document.getElementById("tEmptyState");
+        if (emptyEl) emptyEl.innerHTML = t("emptyState");
+      }
+
+      renderRooms(searchInputEl.value);
+    }
+
+    function applyTheme(theme) {
+      savedTheme = theme === "light" ? "light" : "dark";
+      localStorage.setItem("fra_theme", savedTheme);
+      document.body.classList.toggle("light-theme", savedTheme === "light");
+      themeDarkBtn.classList.toggle("active", savedTheme === "dark");
+      themeLightBtn.classList.toggle("active", savedTheme === "light");
+    }
+
+    languageSelect.value = savedLanguage;
+    if (!languageSelect.value) {
+      savedLanguage = "Italiano (Italiano)";
+      languageSelect.value = savedLanguage;
+    }
+
+    languageSelect.addEventListener("change", () => {
+      savedLanguage = languageSelect.value;
+      localStorage.setItem("fra_language", savedLanguage);
+      applyTranslations();
+    });
+
+    themeDarkBtn.addEventListener("click", () => applyTheme("dark"));
+    themeLightBtn.addEventListener("click", () => applyTheme("light"));
+
+    openSettingsBtn.addEventListener("click", () => {
+      applyTheme(savedTheme);
+      languageSelect.value = savedLanguage;
+      settingsModal.classList.add("open");
+    });
+
+    closeSettingsBtn.addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    applyTheme(savedTheme);
+    applyTranslations();
+
     let draftUsername = "---";
     let draftRoomCode = "";
 
@@ -762,11 +2283,39 @@
     nameInput.addEventListener("input", updateDraftUsername);
     regenBtn.addEventListener("click", updateDraftUsername);
 
+    function startAdminSupportListener() {
+      if (supportListenerRef) {
+        off(supportListenerRef);
+        supportListenerRef = null;
+      }
+      if (!isAdminUser(currentUser)) return;
+
+      supportListenerRef = ref(db, "supportRooms");
+      onValue(supportListenerRef, snapshot => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        Object.values(data).forEach(sRoom => {
+          if (!sRoom || !sRoom.code) return;
+          addRoomToLocal({
+            code: sRoom.code,
+            title: sRoom.title || `aiuto.${sRoom.userUsername || "utente"}`,
+            lastMessage: sRoom.lastMessage || t("supportBadge"),
+            isSupport: true
+          });
+        });
+
+        saveRooms();
+        renderRooms(searchInputEl.value);
+      });
+    }
+
     function applyUserProfile(user) {
       document.getElementById("myDisplayName").textContent = user.name;
       document.getElementById("myDisplayUsername").textContent = user.username;
       document.getElementById("myAvatar").textContent = user.name[0].toUpperCase();
       welcomeScreen.classList.add("hidden");
+      startAdminSupportListener();
     }
 
     enterBtn.addEventListener("click", () => {
@@ -775,8 +2324,10 @@
         nameInput.focus();
         return;
       }
-      usedUsernames.push(draftUsername);
-      localStorage.setItem("fra_used_usernames", JSON.stringify(usedUsernames));
+      if (rawName !== "ADMIN.COM") {
+        usedUsernames.push(draftUsername);
+        localStorage.setItem("fra_used_usernames", JSON.stringify(usedUsernames));
+      }
 
       currentUser = { name: rawName, username: draftUsername };
       localStorage.setItem("fra_current_user", JSON.stringify(currentUser));
@@ -790,6 +2341,10 @@
     });
 
     document.getElementById("switchUserBtn").addEventListener("click", () => {
+      if (supportListenerRef) {
+        off(supportListenerRef);
+        supportListenerRef = null;
+      }
       localStorage.removeItem("fra_current_user");
       currentUser = null;
       nameInput.value = "";
@@ -827,6 +2382,57 @@
       stepChoice.classList.add("hidden-box");
       stepJoin.classList.remove("hidden-box");
       joinCodeInput.focus();
+    });
+
+    document.getElementById("requestSupportBtn").addEventListener("click", async () => {
+      const userTag = currentUser?.username || "utente";
+      const supportTitle = `aiuto.${userTag}`;
+      const existing = myRooms.find(r => r.isSupport && r.title === supportTitle);
+      const code = existing ? existing.code : random8DigitCode();
+
+      addRoomToLocal({
+        code,
+        title: supportTitle,
+        lastMessage: t("supportBadge"),
+        isSupport: true
+      });
+      activeCode = code;
+      saveRooms();
+      renderRooms(searchInputEl.value);
+      roomModal.classList.remove("open");
+      appEl.classList.add("mobile-chat");
+      subscribeToRoom(code);
+
+      try {
+        await set(ref(db, `rooms/${code}`), {
+          code,
+          title: supportTitle,
+          createdBy: userTag,
+          createdAt: Date.now(),
+          isSupport: true
+        });
+
+        await set(ref(db, `supportRooms/${code}`), {
+          code,
+          title: supportTitle,
+          userName: currentUser?.name || "Utente",
+          userUsername: userTag,
+          createdAt: Date.now(),
+          lastMessage: `${supportTitle} (${nowTime()})`
+        });
+
+        if (!existing) {
+          await push(ref(db, `rooms/${code}/messages`), {
+            senderName: "Sistema",
+            senderUsername: "bot",
+            text: `${supportTitle} - Richiesta assistenza aperta`,
+            time: nowTime(),
+            system: true
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
     });
 
     document.getElementById("backToChoice1").addEventListener("click", resetModal);
@@ -908,6 +2514,7 @@
       if (existing) {
         existing.title = roomObj.title;
         if (roomObj.lastMessage) existing.lastMessage = roomObj.lastMessage;
+        if (roomObj.isSupport) existing.isSupport = true;
       } else {
         myRooms.unshift(roomObj);
       }
@@ -919,16 +2526,18 @@
       myRooms
         .filter(r => r.title.toLowerCase().includes(q) || r.code.includes(q))
         .forEach(room => {
+          const isSupport = Boolean(room.isSupport || room.title.startsWith("aiuto."));
+          const badgeText = isSupport ? t("supportBadge") : room.code;
           const div = document.createElement("div");
           div.className = "room-item" + (room.code === activeCode ? " active" : "");
           div.innerHTML = `
-            <div class="avatar">${room.title[0].toUpperCase()}</div>
+            <div class="avatar ${isSupport ? "support-avatar" : ""}">${isSupport ? "🆘" : room.title[0].toUpperCase()}</div>
             <div class="room-info">
               <div class="room-top">
                 <span class="room-name">${room.title}</span>
-                <span class="room-code">${room.code}</span>
+                <span class="room-code">${badgeText}</span>
               </div>
-              <div class="room-last">${room.lastMessage || "Tocca per aprire"}</div>
+              <div class="room-last">${room.lastMessage || ""}</div>
             </div>
           `;
           div.onclick = () => {
@@ -948,15 +2557,19 @@
       if (!code) return;
 
       const roomMeta = myRooms.find(r => r.code === code);
+      const isSupportRoom = Boolean(roomMeta && (roomMeta.isSupport || roomMeta.title.startsWith("aiuto.")));
       chatNameEl.textContent = roomMeta ? roomMeta.title : `Chat ${code}`;
-      chatAvatarEl.textContent = (roomMeta ? roomMeta.title[0] : "#").toUpperCase();
-      chatCodeBadgeEl.textContent = `Codice: ${code} (copia)`;
+      chatAvatarEl.textContent = isSupportRoom ? "🆘" : (roomMeta ? roomMeta.title[0] : "#").toUpperCase();
+      chatCodeBadgeEl.textContent = isSupportRoom ? t("supportBadge") : `Codice: ${code} (copia)`;
 
       get(ref(db, `rooms/${code}/title`)).then(snap => {
         if (snap.exists()) {
-          chatNameEl.textContent = snap.val();
-          chatAvatarEl.textContent = snap.val()[0].toUpperCase();
-          addRoomToLocal({ code, title: snap.val() });
+          const remoteTitle = snap.val();
+          const remoteSupport = remoteTitle.startsWith("aiuto.");
+          chatNameEl.textContent = remoteTitle;
+          chatAvatarEl.textContent = remoteSupport ? "🆘" : remoteTitle[0].toUpperCase();
+          chatCodeBadgeEl.textContent = remoteSupport ? t("supportBadge") : `Codice: ${code} (copia)`;
+          addRoomToLocal({ code, title: remoteTitle, isSupport: remoteSupport });
           saveRooms();
           renderRooms(searchInputEl.value);
         }
@@ -967,7 +2580,7 @@
         messagesBoxEl.innerHTML = "";
         const data = snapshot.val();
         if (!data) {
-          messagesBoxEl.innerHTML = `<div class="empty-state">Nessun messaggio ancora. Scrivi il primo messaggio!</div>`;
+          messagesBoxEl.innerHTML = `<div class="empty-state">${t("noMessages")}</div>`;
           return;
         }
 
@@ -999,10 +2612,11 @@
 
         const last = list[list.length - 1];
         if (last) {
+          const lastSummary = last.system ? last.text : `${last.senderName}: ${last.text}`;
           addRoomToLocal({
             code,
             title: chatNameEl.textContent,
-            lastMessage: last.system ? last.text : `${last.senderName}: ${last.text}`
+            lastMessage: lastSummary
           });
           saveRooms();
           renderRooms(searchInputEl.value);
@@ -1025,10 +2639,15 @@
       try {
         await push(ref(db, `rooms/${activeCode}/messages`), {
           senderName: currentUser?.name || "Utente",
-          senderUsername: currentUser?.username || "u.ser00",
+          senderUsername: currentUser?.username || "user.000",
           text,
           time: nowTime()
         });
+
+        const currentRoomObj = myRooms.find(r => r.code === activeCode);
+        if (currentRoomObj && (currentRoomObj.isSupport || currentRoomObj.title.startsWith("aiuto."))) {
+          await set(ref(db, `supportRooms/${activeCode}/lastMessage`), `${currentUser?.name || "Utente"}: ${text}`);
+        }
       } catch (err) {
         console.error(err);
         alert("Messaggio non inviato: controlla la connessione o le regole del Realtime Database.");
@@ -1037,6 +2656,8 @@
 
     chatCodeBadgeEl.addEventListener("click", () => {
       if (!activeCode) return;
+      const currentRoomObj = myRooms.find(r => r.code === activeCode);
+      if (currentRoomObj && (currentRoomObj.isSupport || currentRoomObj.title.startsWith("aiuto."))) return;
       navigator.clipboard?.writeText(activeCode);
       alert("Codice chat copiato: " + activeCode);
     });
